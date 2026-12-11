@@ -34,5 +34,10 @@ namespace EduShopTest.Data
 
         // Directory where screenshots will be saved when test cases fail
         public static readonly string ScreenShotsPath = Path.Combine(ProjectDir, "TestReport", "ScreenShots");
+        // Category used for product category verification SEL-04
+        public const string BooksCategory = "Books";
+
+        // Environment variable containing the database connection string
+        public const string DatabaseConnectionVariable = "EDUSHOP_TEST_DB_CONNECTION_STRING";
     }
 }

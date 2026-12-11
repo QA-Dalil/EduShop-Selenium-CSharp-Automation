@@ -1,4 +1,4 @@
-﻿
+
 using AventStack.ExtentReports;
 using AventStack.ExtentReports.Reporter;
 using EduShopTest.Data;
@@ -29,7 +29,7 @@ namespace EduShopTest.Helpers
             var htmlReporter = new ExtentHtmlReporter(GlobalConstants.ReportPath + Path.DirectorySeparatorChar);
             htmlReporter.Config.DocumentTitle = "EduShop — Automation Test Report";
             htmlReporter.Config.ReportName = "EduShop Automated Test Results";
-            htmlReporter.Config.Theme = Theme.Dark;
+            htmlReporter.Config.Theme = Theme.Standard;
 
             // Create the ExtentReports instance and attach the configured HTML reporter
             Extent = new ExtentReports();
@@ -40,8 +40,34 @@ namespace EduShopTest.Helpers
         // Captures and attaches a screenshot to help investigate the failure
         public static void FailTest(ExtentTest test, Exception ex)
         {
-            test.Fail(ex.Message);
-            test.AddScreenCaptureFromPath(CommonMethods.TakeScreenShot());
+            // Reporting must not replace the exception that the caller will rethrow or aggregate
+            try
+            {
+                test.Fail(ex.Message);
+            }
+            catch (Exception reportException)
+            {
+                Console.Error.WriteLine(
+                    $"Could not log the original test failure: {ex.Message}; reporting error: {reportException.Message}");
+            }
+
+            try
+            {
+                string screenshotPath = CommonMethods.TakeScreenShot();
+                test.AddScreenCaptureFromPath(screenshotPath);
+            }
+            catch (Exception screenshotException)
+            {
+                string message = $"Failure screenshot could not be captured or attached: {screenshotException.Message}";
+                try
+                {
+                    test.Warning(message);
+                }
+                catch (Exception)
+                {
+                    Console.Error.WriteLine(message);
+                }
+            }
         }
 
         // Writes all recorded test results and logs to the HTML report

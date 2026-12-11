@@ -1,4 +1,4 @@
-﻿using Bytescout.Spreadsheet.COM;
+using Bytescout.Spreadsheet.COM;
 using EduShopTest.Data;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
@@ -31,41 +31,98 @@ namespace EduShopTest.Helpers
                 .ExecuteScript("window.localStorage.clear(); window.sessionStorage.clear();");
         }
 
-        // Waits for a web element to be found using the provided locator
-        // Checks every 500 milliseconds for a maximum of 10 seconds
-        public static IWebElement WaitAndFindElement(By by)
+        // Shares Fluent Wait timing and transient DOM exception handling
+        public static DefaultWait<IWebDriver> CreateFluentWait(IWebDriver driver)
         {
-            var fluentWait = new DefaultWait<IWebDriver>(ManageDriver.driver)
+            var fluentWait = new DefaultWait<IWebDriver>(driver)
             {
                 Timeout = TimeSpan.FromSeconds(10),
-                PollingInterval = TimeSpan.FromMilliseconds(500),
+                PollingInterval = TimeSpan.FromMilliseconds(500)
             };
-
-            // Continue waiting if the element is not yet present in the DOM
-            fluentWait.IgnoreExceptionTypes(typeof(NoSuchElementException));
-
-            return fluentWait.Until(d => d.FindElement(by));
+            fluentWait.IgnoreExceptionTypes(
+                typeof(NoSuchElementException),
+                typeof(StaleElementReferenceException));
+            return fluentWait;
         }
 
-        // Waits until the current browser URL exactly matches the expected URL
-        // Used to verify navigation and successful login or registration redirects
+        // Presence is sufficient for containers that may legitimately be empty
+        public static IWebElement WaitAndFindElement(By by)
+        {
+            return CreateFluentWait(ManageDriver.driver).Until(d => d.FindElement(by));
+        }
+
+        public static IWebElement WaitForVisibleElement(By by)
+        {
+            return CreateFluentWait(ManageDriver.driver).Until(d =>
+            {
+                var element = d.FindElement(by);
+                return element.Displayed ? element : null;
+            })!;
+        }
+
+        // Re-find on every poll so replaced, hidden or disabled elements are retried
+        public static IWebElement WaitForInteractableElement(By by)
+        {
+            return CreateFluentWait(ManageDriver.driver).Until(d =>
+            {
+                var element = d.FindElement(by);
+                return element.Displayed && element.Enabled ? element : null;
+            })!;
+        }
+
+        // Scroll before clicking and retry only interaction failures where no click was delivered
+        public static void ClickWhenReady(By by)
+        {
+            var fluentWait = CreateFluentWait(ManageDriver.driver);
+            fluentWait.IgnoreExceptionTypes(
+                typeof(ElementClickInterceptedException),
+                typeof(ElementNotInteractableException));
+
+            fluentWait.Until(d =>
+            {
+                var element = d.FindElement(by);
+                if (!element.Displayed || !element.Enabled)
+                    return false;
+
+                ((IJavaScriptExecutor)d).ExecuteScript(
+                    "arguments[0].scrollIntoView({block: 'center', behavior: 'instant'});", element);
+                element.Click();
+                return true;
+            });
+        }
+
         public static bool WaitForUrl(string expectedUrl)
         {
-            var fluentWait = new DefaultWait<IWebDriver>(ManageDriver.driver)
-            {
-                Timeout = TimeSpan.FromSeconds(10),
-                PollingInterval = TimeSpan.FromMilliseconds(500),
-            };
-
             try
             {
-                return fluentWait.Until(d => d.Url == expectedUrl);
+                return CreateFluentWait(ManageDriver.driver).Until(d => d.Url == expectedUrl);
             }
             catch (WebDriverTimeoutException)
             {
-                // Return false if the expected URL is not reached within the timeout
                 return false;
             }
+        }
+
+        // Ignore formatting-only and empty rows without skipping incomplete scenarios
+        public static List<int> GetTestDataRows(string sheetName)
+        {
+            IXLWorksheet worksheet = ReadExcel(sheetName);
+            using var workbook = worksheet.Workbook;
+            return GetTestDataRows(worksheet);
+        }
+
+        // Keep row discovery independent of file access and preserve physical Excel row numbers
+        public static List<int> GetTestDataRows(IXLWorksheet worksheet)
+        {
+            var rows = worksheet.RowsUsed(XLCellsUsedOptions.Contents)
+                .Where(row => row.RowNumber() > 1)
+                .Select(row => row.RowNumber())
+                .ToList();
+
+            if (rows.Count == 0)
+                throw new InvalidDataException($"Worksheet '{worksheet.Name}' contains no test cases");
+
+            return rows;
         }
 
         // Opens the Excel test data file using ClosedXML

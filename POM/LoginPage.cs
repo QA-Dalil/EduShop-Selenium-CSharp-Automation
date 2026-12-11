@@ -1,4 +1,4 @@
-﻿
+
 using EduShopTest.Helpers;
 using OpenQA.Selenium;
 using System;
@@ -29,26 +29,26 @@ namespace EduShopTest.POM
         // Waits for the email input field and enters the provided email address
         public void EnterEmail(string value)
         {
-            CommonMethods.WaitAndFindElement(email).SendKeys(value);
+            CommonMethods.WaitForInteractableElement(email).SendKeys(value);
         }
 
         // Waits for the password input field and enters the provided password
         public void EnterPassword(string value)
         {
-            CommonMethods.WaitAndFindElement(password).SendKeys(value);
+            CommonMethods.WaitForInteractableElement(password).SendKeys(value);
         }
 
         // Clicks the submit button to attempt customer authentication
         public void ClickSubmitButton()
         {
-            CommonMethods.WaitAndFindElement(loginButton).Click();
+            CommonMethods.ClickWhenReady(loginButton);
         }
 
         // Retrieves the login error message displayed after an unsuccessful login attempt
         // Used by test methods to compare the actual and expected error messages
         public string GetErrorMessage()
         {
-            return CommonMethods.WaitAndFindElement(errorAlert).Text;
+            return CommonMethods.WaitForVisibleElement(errorAlert).Text;
         }
 
         // Locators for field-level validation messages displayed below the input fields
@@ -61,13 +61,13 @@ namespace EduShopTest.POM
         // Retrieves the email validation message for empty or invalid email input
         public string GetEmailValidationMessage()
         {
-            return CommonMethods.WaitAndFindElement(emailValidation).Text;
+            return CommonMethods.WaitForVisibleElement(emailValidation).Text;
         }
 
         // Retrieves the password validation message for empty or invalid password input
         public string GetPasswordValidationMessage()
         {
-            return CommonMethods.WaitAndFindElement(passwordValidation).Text;
+            return CommonMethods.WaitForVisibleElement(passwordValidation).Text;
         }
     }
 }

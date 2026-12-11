@@ -1,4 +1,4 @@
-﻿
+
 using EduShopTest.Helpers;
 using OpenQA.Selenium;
 using System;
@@ -34,31 +34,31 @@ namespace EduShopTest.POM
         // Waits for the first name input and enters the customer's first name
         public void EnterFirstName(string value)
         {
-            CommonMethods.WaitAndFindElement(firstName).SendKeys(value);
+            CommonMethods.WaitForInteractableElement(firstName).SendKeys(value);
         }
 
         // Waits for the last name input and enters the customer's last name
         public void EnterLastName(string value)
         {
-            CommonMethods.WaitAndFindElement(lastName).SendKeys(value);
+            CommonMethods.WaitForInteractableElement(lastName).SendKeys(value);
         }
 
         // Enters the unique email address used to create a new customer account
         public void EnterEmail(string value)
         {
-            CommonMethods.WaitAndFindElement(email).SendKeys(value);
+            CommonMethods.WaitForInteractableElement(email).SendKeys(value);
         }
 
         // Enters the password that satisfies the application password requirements
         public void EnterPassword(string value)
         {
-            CommonMethods.WaitAndFindElement(password).SendKeys(value);
+            CommonMethods.WaitForInteractableElement(password).SendKeys(value);
         }
 
         // Enters the confirmation password which must match the original password
         public void EnterConfirmPassword(string value)
         {
-            CommonMethods.WaitAndFindElement(confirmPassword).SendKeys(value);
+            CommonMethods.WaitForInteractableElement(confirmPassword).SendKeys(value);
         }
 
         // Submits the registration form by clicking the Create Account button
@@ -66,7 +66,7 @@ namespace EduShopTest.POM
         // and redirects to the home page
         public void ClickSubmitButton()
         {
-            CommonMethods.WaitAndFindElement(registerButton).Click();
+            CommonMethods.ClickWhenReady(registerButton);
         }
     }
 }

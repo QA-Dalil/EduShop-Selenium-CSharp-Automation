@@ -1,4 +1,4 @@
-﻿
+
 using EduShopTest.Helpers;
 using System;
 using System.Collections.Generic;
@@ -28,11 +28,15 @@ namespace EduShopTest.TestMethods
         [AssemblyCleanup]
         public static void AssemblyCleanup()
         {
-            // Close the browser and terminate the WebDriver session
-            ManageDriver.CloseDriver();
-
-            // Flush all recorded test results and step logs to the HTML report
-            ReportManager.FlushReport();
+            try
+            {
+                ManageDriver.CloseDriver();
+            }
+            finally
+            {
+                // Attempt to save results even when the browser session can no longer close normally
+                ReportManager.FlushReport();
+            }
         }
     }
 }

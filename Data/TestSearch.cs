@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -10,6 +10,9 @@ namespace EduShopTest.Data
     {
         // Identifies the current search test case
         public string TestCaseId { get; set; } = "";
+
+        // Descriptive scenario name read from the Excel worksheet
+        public string TestCaseName { get; set; } = "";
 
         // Keyword entered into the product search field
         public string Keyword { get; set; } = "";

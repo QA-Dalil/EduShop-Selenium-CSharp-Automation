@@ -1,4 +1,4 @@
-﻿using ClosedXML.Excel;
+using ClosedXML.Excel;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
@@ -32,14 +32,21 @@ namespace EduShopTest.AssistantMethods
             // Dispose of the workbook automatically after reading the required data
             using var workbook = worksheet.Workbook;
 
+            string testCaseName = worksheet.Cell(row, 5).GetString().Trim();
+            if (string.IsNullOrWhiteSpace(testCaseName))
+                throw new InvalidDataException($"Login row {row} requires TestCaseName");
+
+
             // Map Excel columns to TestUser properties:
             // Column 1: Test Case ID
             // Column 2: Email
             // Column 3: Password
             // Column 4: Expected Result
+            // Column 5: Test Case Name
             return new TestUser
             {
                 TestCaseId = worksheet.Cell(row, 1).GetString(),
+                TestCaseName = testCaseName,
                 Email = worksheet.Cell(row, 2).GetString(),
                 Password = worksheet.Cell(row, 3).GetString(),
                 ExpectedResult = worksheet.Cell(row, 4).GetString().Trim()

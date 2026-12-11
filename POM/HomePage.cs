@@ -1,15 +1,16 @@
-﻿
+using EduShopTest.Data;
 using EduShopTest.Helpers;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Linq;
 
 namespace EduShopTest.POM
 {
     // Represents the home page using the Page Object Model pattern
-    // Encapsulates product search actions and search result elements
+    // Encapsulates product search, category filtering, and product information retrieval
     internal class HomePage
     {
         private IWebDriver driver;
@@ -44,11 +45,57 @@ namespace EduShopTest.POM
 
         private By loadingIndicator = By.CssSelector(
             "app-home .spinner-overlay");
+        // Locator for the category dropdown within the product filter bar
+        private By categoryDropdown = By.XPath(
+            "//app-home//div[contains(@class,'filter-bar')]//select[option[@value='']]");
+
+        // Locator for the category label displayed within each product card
+        private By productCategory = By.CssSelector(".category-badge");
+
+        // Locator for the product details link containing the product identifier
+        private By productDetailsLink = By.CssSelector("a[href^='/products/']");
+
+        // Selects a product category using its option value
+        // Selecting a category automatically reloads the product results
+        public void SelectCategory(string categoryName)
+        {
+            var dropdown = CommonMethods.WaitForInteractableElement(categoryDropdown);
+            var select = new SelectElement(dropdown);
+
+            select.SelectByValue(categoryName);
+        }
+
+        // Retrieves the value of the currently selected category
+        public string GetSelectedCategory()
+        {
+            var dropdown = CommonMethods.WaitForInteractableElement(categoryDropdown);
+            var select = new SelectElement(dropdown);
+
+            return select.SelectedOption.GetAttribute("value") ?? "";
+        }
+
+        // Retrieves the category label displayed on a specific product card
+        public string GetProductCategory(IWebElement card)
+        {
+            return card.FindElement(productCategory).Text.Trim();
+        }
+
+        // Extracts the product identifier from the product details URL
+        // Used to compare the displayed product with its database record
+        public int GetProductId(IWebElement card)
+        {
+            string href = card.FindElement(productDetailsLink)
+                .GetAttribute("href") ?? "";
+
+            var productUri = new Uri(new Uri(GlobalConstants.baseUrl), href);
+
+            return int.Parse(productUri.AbsolutePath.TrimEnd('/').Split('/').Last());
+        }
 
         // Clears the previous search keyword and enters the new keyword
         public void EnterSearchKeyword(string keyword)
         {
-            var input = CommonMethods.WaitAndFindElement(searchInput);
+            var input = CommonMethods.WaitForInteractableElement(searchInput);
 
             input.Clear();
             input.SendKeys(keyword);
@@ -57,22 +104,14 @@ namespace EduShopTest.POM
         // Clicks the search button to request matching products
         public void ClickSearchButton()
         {
-            CommonMethods.WaitAndFindElement(searchButton).Click();
+            CommonMethods.ClickWhenReady(searchButton);
         }
 
         // Waits until loading has completed and the product grid exists in the DOM
         // Supports both matching product results and empty search results
         public void WaitForSearchResults()
         {
-            var fluentWait = new DefaultWait<IWebDriver>(driver)
-            {
-                Timeout = TimeSpan.FromSeconds(10),
-                PollingInterval = TimeSpan.FromMilliseconds(500)
-            };
-
-            fluentWait.IgnoreExceptionTypes(
-                typeof(NoSuchElementException),
-                typeof(StaleElementReferenceException));
+            var fluentWait = CommonMethods.CreateFluentWait(driver);
 
             fluentWait.Until(d =>
                 d.FindElements(loadingIndicator).Count == 0 &&
@@ -98,21 +137,48 @@ namespace EduShopTest.POM
             return card.FindElement(productDescription).Text.Trim();
         }
 
+        // Read the untruncated description without navigating away from the search results
+        public string GetFullProductDescription(int productId)
+        {
+            string originalWindow = driver.CurrentWindowHandle;
+            string? detailsWindow = null;
+            try
+            {
+                driver.SwitchTo().NewWindow(WindowType.Tab);
+                detailsWindow = driver.CurrentWindowHandle;
+                driver.Navigate().GoToUrl($"{GlobalConstants.baseUrl}/products/{productId}");
+
+                var description = By.CssSelector(
+                    "app-product-detail .col-md-7 > p.text-muted.mb-4");
+                return CommonMethods.WaitForVisibleElement(description).Text.Trim();
+            }
+            finally
+            {
+                if (detailsWindow != null)
+                {
+                    try
+                    {
+                        driver.Close();
+                    }
+                    finally
+                    {
+                        driver.SwitchTo().Window(originalWindow);
+                    }
+                }
+            }
+        }
+
         // Retrieves the total search result count displayed by the application
         public string GetResultCountText()
         {
-            return CommonMethods.WaitAndFindElement(resultCount).Text.Trim();
+            return CommonMethods.WaitForVisibleElement(resultCount).Text.Trim();
         }
 
         // Waits until the previous product grid is removed after submitting a search
         // Prevents the test from reading results from the previous search request
         public void WaitForPreviousGridToDisappear(IWebElement previousGrid)
         {
-            var fluentWait = new DefaultWait<IWebDriver>(driver)
-            {
-                Timeout = TimeSpan.FromSeconds(10),
-                PollingInterval = TimeSpan.FromMilliseconds(500)
-            };
+            var fluentWait = CommonMethods.CreateFluentWait(driver);
 
             fluentWait.Until(d =>
             {

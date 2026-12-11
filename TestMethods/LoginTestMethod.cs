@@ -1,4 +1,4 @@
-﻿
+
 using AventStack.ExtentReports;
 using EduShopTest.AssistantMethods;
 using EduShopTest.Data;
@@ -36,16 +36,38 @@ namespace EduShopTest.TestMethods
             // Collect failed test cases so all Excel rows can be executed
             var failures = new List<string>();
 
-            // Iterate through Excel rows 2 to 4, excluding the header row
-            for (int row = 2; row <= 4; row++)
+            List<int> dataRows;
+            try
             {
-                // Create a separate report node for each Excel test case
-                var node = test.CreateNode($"Excel row {row}");
+                dataRows = CommonMethods.GetTestDataRows(GlobalConstants.LoginSheet);
+            }
+            catch (Exception ex)
+            {
+                ReportManager.FailTest(test, ex);
+                throw;
+            }
+
+            foreach (int row in dataRows)
+            {
+                // Create exactly one descriptive node, or a fallback when Excel data is invalid
+                ExtentTest? node = null;
 
                 try
                 {
                     // Read the customer credentials and expected result from Excel
                     TestUser user = LoginAssistantMethods.ReadLoginDataFromExcel(row);
+
+                    if (string.IsNullOrWhiteSpace(user.TestCaseId) ||
+                        string.IsNullOrWhiteSpace(user.ExpectedResult))
+                        throw new InvalidDataException($"Login row {row} requires TestCaseId and ExpectedResult");
+
+                    // Blank credentials are intentional only for required-field validation
+                    if ((user.ExpectedResult == "Success" || user.ExpectedResult == "InvalidCredentials") &&
+                        (string.IsNullOrWhiteSpace(user.Email) || string.IsNullOrWhiteSpace(user.Password)))
+                        throw new InvalidDataException($"Login row {row} requires email and password for {user.ExpectedResult}");
+
+                    node = test.CreateNode($"{user.TestCaseId} - {user.TestCaseName}");
+                    node.Log(Status.Info, $"Source Excel row: {row}");
                     node.Log(Status.Info, $"Loaded test case {user.TestCaseId}.");
 
                     // Start each iteration with a clean browser session
@@ -107,6 +129,12 @@ namespace EduShopTest.TestMethods
                 }
                 catch (Exception ex)
                 {
+                    if (node == null)
+                    {
+                        node = test.CreateNode($"Excel row {row} - Invalid test data");
+                        node.Log(Status.Info, $"Source Excel row: {row}");
+                    }
+
                     // Log the failure and attach a screenshot to the current report node
                     ReportManager.FailTest(node, ex);
 

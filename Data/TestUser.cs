@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -10,6 +10,9 @@ namespace EduShopTest.Data
     {
         // Unique test case identifier used to identify each test data row
         public string TestCaseId { get; set; } = "";
+
+        // Descriptive scenario name read from the Excel worksheet
+        public string TestCaseName { get; set; } = "";
 
         // Customer credentials used for login and registration
         public string Email { get; set; } = "";
