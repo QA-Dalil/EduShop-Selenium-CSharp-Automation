@@ -24,6 +24,7 @@ namespace EduShopTest.Data
         // Excel worksheet names used for data-driven testing
         public const string LoginSheet = "Login";
         public const string RegisterSheet = "Register";
+        public const string SearchSheet = "Search";
 
         // Directory where the generated HTML report will be saved
         public static readonly string ReportPath = Path.Combine(ProjectDir, "TestReport");
