@@ -4,10 +4,17 @@
 
 **Excel-driven UI testing with PostgreSQL verification**
 
-![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white)
+![C#](https://img.shields.io/badge/C%23-512BD4?style=flat-square&logo=csharp&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-10-512BD4?style=flat-square&logo=dotnet&logoColor=white)
+![Selenium](https://img.shields.io/badge/Selenium-43B02A?style=flat-square&logo=selenium&logoColor=white)
 ![MSTest](https://img.shields.io/badge/MSTest-4.5-512BD4?style=flat-square)
+![NuGet](https://img.shields.io/badge/NuGet-004880?style=flat-square&logo=nuget&logoColor=white)
+
+![ClosedXML](https://img.shields.io/badge/ClosedXML-Excel%20Data-217346?style=flat-square)
+![ExtentReports](https://img.shields.io/badge/ExtentReports-HTML%20Reports-1565C0?style=flat-square)
+![Npgsql](https://img.shields.io/badge/Npgsql-Database%20Access-4169E1?style=flat-square)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
 
 [Execution report](TestReport/index.html) · [Bug list](Bug_List.xlsx) · [Excel test data](TestData/TestData.xlsx)
 
@@ -15,7 +22,7 @@
 
 ## Overview
 
-Graduation-project automation for the [EduShop](https://github.com/BayanAlhassoun/E-Commerce-test-project-for-API---JMeter---Automation) storefront, covering accounts, products and carts with C#, MSTest, ClosedXML, Page Objects and ExtentReports.
+UI automation for the [EduShop](https://github.com/BayanAlhassoun/E-Commerce-test-project-for-API---JMeter---Automation) storefront, covering accounts, products and carts with C#, MSTest, ClosedXML, Page Objects and ExtentReports.
 
 ## Coverage and verified results
 
@@ -79,7 +86,5 @@ TestReport/           Final HTML report and two failure screenshots
 ```
 
 Download `TestReport` and open `index.html` locally. No web server is required; CDN styling/charts need internet. Counts, links and folder portability were verified; visual HTML-browser verification remains pending.
-
-**Rahaf AlQura'an · [QA-Dalil](https://github.com/QA-Dalil)**
 
 Related work: [Manual & API testing](https://github.com/QA-Dalil/EduShop-QA-Testing) · [Java automation](https://github.com/QA-Dalil/EduShop-Selenium-Java-Automation) · [JMeter performance testing](https://github.com/QA-Dalil/EduShop-JMeter-Performance-Testing)
