@@ -3,9 +3,6 @@ using EduShopTest.AssistantMethods;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EduShopTest.TestMethods
 {
@@ -25,7 +22,6 @@ namespace EduShopTest.TestMethods
         [TestMethod]
         public void TestCustomerRegistrationAndLogin_SEL02()
         {
-            // Create the main ExtentReports entry for the SEL-02 scenario
             var test = ReportManager.Extent.CreateTest(
                 "SEL-02 – Customer Registration and Login",
                 "Verify customer registration with a unique email and subsequent login.");
@@ -38,11 +34,9 @@ namespace EduShopTest.TestMethods
                 test.Log(Status.Info, "Loaded customer registration data from Excel.");
                 test.Log(Status.Info, $"Generated unique email: {user.Email}");
 
-                // Navigate to the customer registration page
                 CommonMethods.NavigateToURL(GlobalConstants.registerLink);
                 test.Log(Status.Info, "Navigated to the registration page.");
 
-                // Fill and submit the registration form
                 RegisterAssistantMethods.FillRegisterForm(user);
                 test.Log(Status.Info, "Submitted the customer registration form.");
 
@@ -72,7 +66,6 @@ namespace EduShopTest.TestMethods
                 CommonMethods.ClearSession();
                 test.Log(Status.Info, "Cleared the automatic login session.");
 
-                // Navigate to the login page
                 CommonMethods.NavigateToURL(GlobalConstants.loginLink);
                 test.Log(Status.Info, "Navigated to the login page.");
 
@@ -99,15 +92,12 @@ namespace EduShopTest.TestMethods
 
                 test.Log(Status.Info, "Verified the logged-in customer identity.");
 
-                // Mark the scenario as passed after all assertions succeed
                 test.Pass("Customer registration and subsequent login completed successfully.");
             }
             catch (Exception ex)
             {
-                // Record the failure and attach a screenshot to the HTML report
                 ReportManager.FailTest(test, ex);
 
-                // Rethrow the exception so MSTest also marks the scenario as failed
                 throw;
             }
         }

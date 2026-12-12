@@ -1,10 +1,7 @@
-using ClosedXML.Excel;
+﻿using ClosedXML.Excel;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EduShopTest.AssistantMethods
 {
@@ -15,7 +12,7 @@ namespace EduShopTest.AssistantMethods
         // Fills and submits the login form using the provided TestUser data
         public static void FillLoginForm(TestUser user)
         {
-            LoginPage loginPage = new LoginPage(ManageDriver.driver);
+            LoginPage loginPage = new LoginPage();
 
             // Replace null values with empty strings to support empty-field test cases
             loginPage.EnterEmail(user.Email ?? "");
@@ -29,20 +26,13 @@ namespace EduShopTest.AssistantMethods
         {
             IXLWorksheet worksheet = CommonMethods.ReadExcel(GlobalConstants.LoginSheet);
 
-            // Dispose of the workbook automatically after reading the required data
             using var workbook = worksheet.Workbook;
 
             string testCaseName = worksheet.Cell(row, 5).GetString().Trim();
             if (string.IsNullOrWhiteSpace(testCaseName))
                 throw new InvalidDataException($"Login row {row} requires TestCaseName");
 
-
-            // Map Excel columns to TestUser properties:
-            // Column 1: Test Case ID
-            // Column 2: Email
-            // Column 3: Password
-            // Column 4: Expected Result
-            // Column 5: Test Case Name
+            // Column order follows the existing Excel worksheet
             return new TestUser
             {
                 TestCaseId = worksheet.Cell(row, 1).GetString(),

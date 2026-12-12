@@ -2,9 +2,6 @@
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EduShopTest.AssistantMethods
 {
@@ -18,19 +15,12 @@ namespace EduShopTest.AssistantMethods
         {
             IXLWorksheet worksheet = CommonMethods.ReadExcel(GlobalConstants.RegisterSheet);
 
-            // Dispose of the workbook automatically after reading the required data
             using var workbook = worksheet.Workbook;
 
-            // Read the base email and password from the Excel worksheet
             string email = worksheet.Cell(row, 3).GetString();
             string password = worksheet.Cell(row, 4).GetString();
 
-            // Map Excel columns to TestUser properties
-            // Column 1: First Name
-            // Column 2: Last Name
-            // Column 3: Base Email
-            // Column 4: Password
-            // Generate a unique email and reuse the password for confirmation
+            // Generate a unique address and reuse the password for confirmation
             return new TestUser
             {
                 FirstName = worksheet.Cell(row, 1).GetString(),
@@ -54,16 +44,14 @@ namespace EduShopTest.AssistantMethods
         // Fills and submits the registration form using the provided TestUser data
         public static void FillRegisterForm(TestUser user)
         {
-            RegisterPage registerPage = new RegisterPage(ManageDriver.driver);
+            RegisterPage registerPage = new RegisterPage();
 
-            // Enter all required customer registration details
             registerPage.EnterFirstName(user.FirstName);
             registerPage.EnterLastName(user.LastName);
             registerPage.EnterEmail(user.Email);
             registerPage.EnterPassword(user.Password);
             registerPage.EnterConfirmPassword(user.ConfirmPassword);
 
-            // Submit the registration form to create the new customer account
             registerPage.ClickSubmitButton();
         }
     }

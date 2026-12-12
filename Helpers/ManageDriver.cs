@@ -1,8 +1,5 @@
 ﻿using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EduShopTest.Helpers
 {
@@ -36,7 +33,6 @@ namespace EduShopTest.Helpers
             {
                 driver.Quit();
 
-                // Reset the driver reference after closing the browser
                 driver = null!;
             }
         }

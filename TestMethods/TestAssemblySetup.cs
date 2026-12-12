@@ -1,8 +1,4 @@
-
-using EduShopTest.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using EduShopTest.Helpers;
 
 namespace EduShopTest.TestMethods
 {
@@ -16,10 +12,8 @@ namespace EduShopTest.TestMethods
         [AssemblyInitialize]
         public static void AssemblyInit(TestContext context)
         {
-            // Initialize the Chrome browser and maximize its window
             ManageDriver.MaximizeDriver();
 
-            // Initialize ExtentReports to record the results of the current test run
             ReportManager.InitReport();
         }
 

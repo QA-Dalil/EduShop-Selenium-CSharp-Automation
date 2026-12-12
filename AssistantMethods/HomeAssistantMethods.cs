@@ -1,10 +1,7 @@
-using ClosedXML.Excel;
+﻿using ClosedXML.Excel;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EduShopTest.AssistantMethods
 {
@@ -17,19 +14,13 @@ namespace EduShopTest.AssistantMethods
         {
             IXLWorksheet worksheet = CommonMethods.ReadExcel(GlobalConstants.SearchSheet);
 
-            // Dispose of the workbook automatically after reading the required data
             using var workbook = worksheet.Workbook;
 
             string testCaseName = worksheet.Cell(row, 4).GetString().Trim();
             if (string.IsNullOrWhiteSpace(testCaseName))
                 throw new InvalidDataException($"Search row {row} requires TestCaseName");
 
-
-            // Map Excel columns to TestSearch properties
-            // Column 1: Test Case ID
-            // Column 2: Search Keyword
-            // Column 3: Expected Result
-            // Column 4: Test Case Name
+            // Column order follows the existing Excel worksheet
             return new TestSearch
             {
                 TestCaseId = worksheet.Cell(row, 1).GetString(),

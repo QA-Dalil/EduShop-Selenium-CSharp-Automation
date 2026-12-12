@@ -1,9 +1,5 @@
-
-using EduShopTest.Helpers;
+﻿using EduShopTest.Helpers;
 using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EduShopTest.POM
 {
@@ -11,28 +7,17 @@ namespace EduShopTest.POM
     // Encapsulates element locators, login actions, and validation messages
     internal class LoginPage
     {
-        // WebDriver instance associated with the login page
-        IWebDriver driver;
-
-        // Initializes the page object with the provided WebDriver instance
-        public LoginPage(IWebDriver driver)
-        {
-            this.driver = driver;
-        }
-
         // Locators for login input fields, submit button, and error alert
-        private By email = By.XPath("//input[@type='email']");
-        private By password = By.XPath("//input[@type='password']");
-        private By loginButton = By.XPath("//button[@type='submit']");
-        private By errorAlert = By.CssSelector(".alert-danger");
+        private readonly By email = By.XPath("//input[@type='email']");
+        private readonly By password = By.XPath("//input[@type='password']");
+        private readonly By loginButton = By.XPath("//button[@type='submit']");
+        private readonly By errorAlert = By.CssSelector(".alert-danger");
 
-        // Waits for the email input field and enters the provided email address
         public void EnterEmail(string value)
         {
             CommonMethods.WaitForInteractableElement(email).SendKeys(value);
         }
 
-        // Waits for the password input field and enters the provided password
         public void EnterPassword(string value)
         {
             CommonMethods.WaitForInteractableElement(password).SendKeys(value);

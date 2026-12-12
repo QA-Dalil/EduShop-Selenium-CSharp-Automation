@@ -1,12 +1,8 @@
-using AventStack.ExtentReports;
+﻿using AventStack.ExtentReports;
 using EduShopTest.AssistantMethods;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Linq;
 
 namespace EduShopTest.TestMethods
 {
@@ -26,7 +22,6 @@ namespace EduShopTest.TestMethods
         [TestMethod]
         public void TestDataDrivenProductSearch_SEL03()
         {
-            // Create the main ExtentReports entry for the SEL-03 scenario
             var test = ReportManager.Extent.CreateTest(
                 "SEL-03 – Data-Driven Product Search",
                 "Verify matching products and no results behavior using Excel search keywords.");
@@ -59,7 +54,6 @@ namespace EduShopTest.TestMethods
                         string.IsNullOrWhiteSpace(search.ExpectedResult))
                         throw new InvalidDataException($"Search row {row} requires TestCaseId, Keyword and ExpectedResult");
 
-
                     node = test.CreateNode($"{search.TestCaseId} - {search.TestCaseName}");
                     node.Log(Status.Info, $"Source Excel row: {row}");
                     node.Log(Status.Info, $"Loaded test case {search.TestCaseId}.");
@@ -75,18 +69,15 @@ namespace EduShopTest.TestMethods
 
                     HomePage homePage = new HomePage(ManageDriver.driver);
 
-                    // Retrieve the product cards from the updated search results
                     var products = homePage.GetProductCards();
 
                     node.Log(Status.Info,
                         $"Number of displayed products: {products.Count}");
 
-                    // Select the appropriate assertions based on the expected result
                     switch (search.ExpectedResult)
                     {
                         case "ResultsFound":
 
-                            // Verify that at least one matching product is displayed
                             Assert.IsTrue(products.Count > 0,
                                 "At least one matching product should be displayed.");
 
@@ -121,7 +112,6 @@ namespace EduShopTest.TestMethods
 
                         case "NoResults":
 
-                            // Verify that no product cards are displayed
                             Assert.AreEqual(0, products.Count,
                                 "No products should be displayed for the search keyword.");
 
@@ -140,7 +130,6 @@ namespace EduShopTest.TestMethods
                             break;
                     }
 
-                    // Mark the current report node as passed
                     node.Pass("The actual search result matched the expected result.");
                 }
                 catch (Exception ex)
@@ -151,7 +140,6 @@ namespace EduShopTest.TestMethods
                         node.Log(Status.Info, $"Source Excel row: {row}");
                     }
 
-                    // Record the failure and attach a screenshot to the report
                     ReportManager.FailTest(node, ex);
 
                     // Store failure details and continue executing the remaining Excel rows
@@ -169,14 +157,12 @@ namespace EduShopTest.TestMethods
         [TestMethod]
         public void TestProductCategoryVerification_SEL04()
         {
-            // Create the main ExtentReports entry for the SEL-04 scenario
             var test = ReportManager.Extent.CreateTest(
                 "SEL-04 – Product Category Verification",
                 "Verify category filtering and compare displayed products with database records.");
 
             try
             {
-                // Retrieve the selected test category from GlobalConstants
                 string categoryName = GlobalConstants.BooksCategory;
 
                 test.Log(Status.Info, $"Selected test category: {categoryName}");
@@ -206,7 +192,6 @@ namespace EduShopTest.TestMethods
 
                 HomePage homePage = new HomePage(ManageDriver.driver);
 
-                // Verify that the correct category is selected in the dropdown
                 Assert.AreEqual(
                     categoryName,
                     homePage.GetSelectedCategory(),
@@ -214,19 +199,16 @@ namespace EduShopTest.TestMethods
 
                 test.Log(Status.Info, "Verified the selected category.");
 
-                // Retrieve the product cards displayed after applying the category filter
                 var displayedProducts = homePage.GetProductCards();
 
                 test.Log(Status.Info,
                     $"Number of displayed product cards: {displayedProducts.Count}");
 
-                // Verify that the displayed product count matches the database count
                 Assert.AreEqual(
                     expectedProducts.Count,
                     displayedProducts.Count,
                     "The displayed product count does not match the database count.");
 
-                // Verify that the result count label matches the database count
                 Assert.AreEqual(
                     $"{expectedProducts.Count} products found",
                     homePage.GetResultCountText(),
@@ -259,13 +241,11 @@ namespace EduShopTest.TestMethods
                     Assert.IsNotNull(expectedProduct,
                         $"Product ID {productId} was not found in the selected database category.");
 
-                    // Verify that the displayed product name matches the database record
                     Assert.AreEqual(
                         expectedProduct!.ProductName,
                         productName,
                         $"The displayed name does not match the database for product ID {productId}.");
 
-                    // Store the verified product ID for the final collection comparison
                     displayedProductIds.Add(productId);
 
                     test.Log(Status.Info,
@@ -278,7 +258,6 @@ namespace EduShopTest.TestMethods
                     displayedProductIds.Distinct().Count(),
                     "Duplicate products were found in the displayed results.");
 
-                // Retrieve all expected product IDs from the database
                 var expectedProductIds = expectedProducts
                     .Select(p => p.ProductId)
                     .ToList();
@@ -293,15 +272,12 @@ namespace EduShopTest.TestMethods
                 test.Log(Status.Info,
                     "Verified that all displayed products exactly match the database records.");
 
-                // Mark the scenario as passed after all assertions succeed
                 test.Pass("Product category verification completed successfully.");
             }
             catch (Exception ex)
             {
-                // Record the failure and attach a screenshot to the HTML report
                 ReportManager.FailTest(test, ex);
 
-                // Rethrow the exception so MSTest marks the scenario as failed
                 throw;
             }
         }

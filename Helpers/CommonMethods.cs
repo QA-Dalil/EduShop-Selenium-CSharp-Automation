@@ -1,10 +1,8 @@
-using Bytescout.Spreadsheet.COM;
+﻿using System.Globalization;
+using System.Text.RegularExpressions;
 using EduShopTest.Data;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using ClosedXML.Excel;
 
 namespace EduShopTest.Helpers
@@ -91,6 +89,24 @@ namespace EduShopTest.Helpers
             });
         }
 
+        // Cart mutations are clicked once because a delivered request must never be repeated
+        public static void ClickOnce(By by)
+        {
+            var element = WaitForInteractableElement(by);
+            ((IJavaScriptExecutor)ManageDriver.driver).ExecuteScript(
+                "arguments[0].scrollIntoView({block:'center',behavior:'instant'});", element);
+            element.Click();
+        }
+
+        // Parse displayed dollar amounts consistently before independent test calculations
+        public static decimal ParseMoney(string text)
+        {
+            var match = Regex.Match(text, @"\$([\d,]+\.\d{2})");
+            if (!match.Success)
+                throw new FormatException("A dollar amount with two decimal places was expected");
+            return decimal.Parse(match.Groups[1].Value, NumberStyles.Number, CultureInfo.InvariantCulture);
+        }
+
         public static bool WaitForUrl(string expectedUrl)
         {
             try
@@ -130,7 +146,12 @@ namespace EduShopTest.Helpers
         public static IXLWorksheet ReadExcel(string sheetName)
         {
             var workbook = new XLWorkbook(GlobalConstants.TestDataPath);
-            return workbook.Worksheet(sheetName);
+            if (!workbook.TryGetWorksheet(sheetName, out var worksheet))
+            {
+                workbook.Dispose();
+                throw new InvalidDataException($"Worksheet '{sheetName}' was not found");
+            }
+            return worksheet;
         }
 
         // Captures a browser screenshot and returns its full file path

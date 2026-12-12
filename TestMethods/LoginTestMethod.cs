@@ -1,12 +1,8 @@
-
-using AventStack.ExtentReports;
+﻿using AventStack.ExtentReports;
 using EduShopTest.AssistantMethods;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EduShopTest.TestMethods
 {
@@ -15,20 +11,11 @@ namespace EduShopTest.TestMethods
     [TestClass]
     public class LoginTestMethod
     {
-        // Clears the browser session before executing each test method
-        // Prevents previous authentication state from affecting the test results
-        [TestInitialize]
-        public void StartClean()
-        {
-            CommonMethods.ClearSession();
-        }
-
         // Executes multiple login test cases using Excel data
         // Validates the actual behavior against the expected result of each row
         [TestMethod]
         public void TestDataDrivenLogin_SEL01()
         {
-            // Create the main ExtentReports entry for the SEL-01 scenario
             var test = ReportManager.Extent.CreateTest(
                 "SEL-01 – Data-Driven Login",
                 "Verify login behavior for valid, invalid, and empty credentials.");
@@ -80,7 +67,6 @@ namespace EduShopTest.TestMethods
                     LoginAssistantMethods.FillLoginForm(user);
                     node.Log(Status.Info, "Attempted to submit the login form.");
 
-                    // Select the appropriate assertions based on the expected result
                     switch (user.ExpectedResult)
                     {
                         // Valid credentials should redirect the customer to the home page
@@ -97,19 +83,20 @@ namespace EduShopTest.TestMethods
                                 "The account dropdown should appear after login.");
                             break;
 
-                        // Invalid credentials should display a non-empty login error message
+                        // Match the verified authentication error so unrelated server failures cannot pass
                         case "InvalidCredentials":
-                            var loginPage = new LoginPage(ManageDriver.driver);
+                            var loginPage = new LoginPage();
                             string actualError = loginPage.GetErrorMessage();
 
-                            Assert.IsFalse(string.IsNullOrWhiteSpace(actualError),
-                                "An error message should appear for invalid credentials.");
+                            Assert.AreEqual("Invalid email or password.", actualError.Trim(),
+                                $"Expected the invalid-credentials message, actual: '{actualError}'");
+                            node.Log(Status.Info, $"Verified login error: {actualError}");
                             break;
 
                         // Empty credentials should display the expected validation message
                         // for both the email and password fields
                         case "RequiredFields":
-                            var requiredFieldsPage = new LoginPage(ManageDriver.driver);
+                            var requiredFieldsPage = new LoginPage();
 
                             Assert.AreEqual("Valid email is required.",
                                 requiredFieldsPage.GetEmailValidationMessage());
@@ -124,7 +111,6 @@ namespace EduShopTest.TestMethods
                             break;
                     }
 
-                    // Mark the current report node as passed after all assertions succeed
                     node.Pass("The actual result matched the expected result.");
                 }
                 catch (Exception ex)
@@ -135,7 +121,6 @@ namespace EduShopTest.TestMethods
                         node.Log(Status.Info, $"Source Excel row: {row}");
                     }
 
-                    // Log the failure and attach a screenshot to the current report node
                     ReportManager.FailTest(node, ex);
 
                     // Store the failure details and continue executing the remaining Excel rows
