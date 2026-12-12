@@ -1,9 +1,6 @@
-
-using AventStack.ExtentReports;
+﻿using AventStack.ExtentReports;
 using AventStack.ExtentReports.Reporter;
 using EduShopTest.Data;
-using System;
-using System.Collections.Generic;
 using System.Text;
 using AventStack.ExtentReports.Reporter.Configuration;
 
@@ -21,17 +18,17 @@ namespace EduShopTest.Helpers
         // Called from AssemblyInitialize once before running all test cases
         public static void InitReport()
         {
-            // Create the report and screenshots directories if they do not exist
             Directory.CreateDirectory(GlobalConstants.ReportPath);
             Directory.CreateDirectory(GlobalConstants.ScreenShotsPath);
 
             // Configure the HTML reporter using the report path defined in GlobalConstants
-            var htmlReporter = new ExtentHtmlReporter(GlobalConstants.ReportPath + Path.DirectorySeparatorChar);
+            var htmlReporter = new ExtentHtmlReporter(
+                Path.Combine(GlobalConstants.ReportPath, GlobalConstants.ReportFileName));
+            htmlReporter.Config.Encoding = "utf-8";
             htmlReporter.Config.DocumentTitle = "EduShop — Automation Test Report";
             htmlReporter.Config.ReportName = "EduShop Automated Test Results";
             htmlReporter.Config.Theme = Theme.Standard;
 
-            // Create the ExtentReports instance and attach the configured HTML reporter
             Extent = new ExtentReports();
             Extent.AttachReporter(htmlReporter);
         }
@@ -54,7 +51,10 @@ namespace EduShopTest.Helpers
             try
             {
                 string screenshotPath = CommonMethods.TakeScreenShot();
-                test.AddScreenCaptureFromPath(screenshotPath);
+                // Relative URLs keep failure evidence usable when the report folder is copied
+                string relativePath = Path.GetRelativePath(GlobalConstants.ReportPath, screenshotPath)
+                    .Replace(Path.DirectorySeparatorChar, '/');
+                test.AddScreenCaptureFromPath(relativePath);
             }
             catch (Exception screenshotException)
             {
@@ -74,7 +74,23 @@ namespace EduShopTest.Helpers
         // Called from AssemblyCleanup after all test cases have finished
         public static void FlushReport()
         {
-            Extent?.Flush();
+            if (Extent == null) return;
+            Extent.Flush();
+
+            // Version 4.1 always writes index.html even when the constructor receives another filename
+            string generatedPath = Path.Combine(GlobalConstants.ReportPath, "index.html");
+            string reportPath = Path.Combine(GlobalConstants.ReportPath, GlobalConstants.ReportFileName);
+            string html = File.ReadAllText(generatedPath, Encoding.UTF8);
+
+            // The existing dashboard is embedded in the SPA rather than a separate dashboard.html file
+            html = html.Replace("href=\"dashboard.html\"", "href=\"#dashboard\"")
+                .Replace("class=\"container-fluid p-4 dashboard-view\"",
+                    "id=\"dashboard\" class=\"container-fluid p-4 dashboard-view\"")
+                .Replace("href=\"index.html\"", $"href=\"{GlobalConstants.ReportFileName}\"");
+
+            File.WriteAllText(reportPath, html, new UTF8Encoding(false));
+            if (!string.Equals(generatedPath, reportPath, StringComparison.OrdinalIgnoreCase))
+                File.Delete(generatedPath);
         }
     }
 }
