@@ -49,7 +49,7 @@
           </li>
             <li class="m-r-10">
                 <a href="#">
-                    <span class="badge badge-primary">12-Dec-26 02:06:57</span>
+                    <span class="badge badge-primary">12-Dec-26 19:14:28</span>
                 </a>
             </li>
         </ul>
@@ -67,7 +67,7 @@
         </a>
       </li>
             <li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
-        <a id="nav-dashboard" class="dropdown-toggle" href="dashboard.html">
+        <a id="nav-dashboard" class="dropdown-toggle" href="#dashboard">
           <span class="icon-holder">
             <i class="fa fa-bar-chart"></i>
           </span>
@@ -104,7 +104,7 @@
 						<i class="fa fa-exclamation-circle"></i>
 					</a>
 					<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
-<a status="pass" class="dropdown-item" href="#"><span>Pass</span><span class="status success pull-right"></span></a>																																				<div class="dropdown-divider"></div>
+<a status="pass" class="dropdown-item" href="#"><span>Pass</span><span class="status success pull-right"></span></a>						<a status="fail" class="dropdown-item" href="#"><span>Fail</span><span class="status danger pull-right"></span></a>																														<div class="dropdown-divider"></div>
 						<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
 					</ul>
 				</li>
@@ -118,9 +118,754 @@
 						</div>
 						<div class="open-test">
 							<div class="test-detail"> 
+								<p class="name">SEL-05 – Shopping Cart Verification</p> 
+								<p class="duration text-sm">0h:0m:31s+147ms</p> 
+								<span class="datetime">19:14:29 PM</span>
+							</div>
+						</div>
+						<div class="test-contents d-none">
+							<div class="detail-head">
+								<div class="p-v-10 d-inline-block">	
+									<div class="info">
+										<h5 class="test-status text-pass">SEL-05 – Shopping Cart Verification</h5>
+										<span class='badge badge-success'>12-Dec-26 19:14:29</span>
+										<span class='badge badge-danger'>12-Dec-26 19:15:00</span>
+										<span class='badge badge-default'>0h:0m:31s+147ms</span>
+									</div>
+																	</div>
+							</div>
+<div class="detail-body mt-4">												
+	
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:38</td>
+				<td>
+Registered an isolated automation customer when needed and verified reusable login									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:52</td>
+				<td>
+Initial quantity: 0; verified an empty dedicated cart through a successful cart response and the UI									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:58</td>
+				<td>
+Selected product ID 10: Clean Code: A Handbook; read home price 39.99 before one Add click									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:58</td>
+				<td>
+Verified the exact product success notification, HTTP 200 Add response and navbar count 1									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:58</td>
+				<td>
+Expected product: Clean Code: A Handbook; actual product: Clean Code: A Handbook									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:58</td>
+				<td>
+Expected quantity: 1; actual quantity: 1; navbar count: 1; summary item count: 1									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:58</td>
+				<td>
+Expected unit price: 39.99; actual unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:58</td>
+				<td>
+Expected subtotal: 39.99; actual subtotal: 39.99; summary amount: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:14:59</td>
+				<td>
+Expected total: 39.99; actual total: 39.99; shipping: Free									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:00</td>
+				<td>
+Cleanup verified: dedicated cart empty, successful GET, no product rows, exact empty message and navbar count zero									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>19:15:00</td>
+				<td>
+Shopping cart contents, counts, prices and free shipping matched the independent expectations									</td>
+			</tr>
+	</tbody>
+</table>
+
+</div>    
+						</div>
+					</li>
+					<li class="test-item" status="fail" author="" device="" tag="" test-id="2"> 
+						<div class="status-avatar fail-bg">
+							<i class="fa fa-times text-white"></i>
+						</div>
+						<div class="open-test">
+							<div class="test-detail"> 
+								<p class="name">SEL-06 – Data-Driven Cart Quantity Validation</p> 
+								<p class="duration text-sm">0h:1m:1s+674ms</p> 
+								<span class="datetime">19:15:00 PM</span>
+							</div>
+						</div>
+						<div class="test-contents d-none">
+							<div class="detail-head">
+								<div class="p-v-10 d-inline-block">	
+									<div class="info">
+										<h5 class="test-status text-fail">SEL-06 – Data-Driven Cart Quantity Validation</h5>
+										<span class='badge badge-success'>12-Dec-26 19:15:00</span>
+										<span class='badge badge-danger'>12-Dec-26 19:16:02</span>
+										<span class='badge badge-default'>0h:1m:1s+674ms</span>
+									</div>
+																	</div>
+							</div>
+<div class="detail-body mt-4">												
+	
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:01</td>
+				<td>
+Verified the isolated automation customer login; reused this session between independent cart cases									</td>
+			</tr>
+	</tbody>
+</table>
+
+</div>    
+<div class="mt-4">
+	
+	<div class="accordion">
+			<div class="card">
+				<div class="card-header" role="tab">
+					<h5 class="card-title">
+						<div class="node">TC1 - Update to Valid Quantity</div>
+						<div class="status-avatar float-right pass-bg">
+							<i class="fa fa-check text-white"></i>
+                        </div>
+					</h5>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+						
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:01</td>
+				<td>
+Source Excel row: 2									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:02</td>
+				<td>
+Established an independently verified empty cart baseline									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:02</td>
+				<td>
+Product ID 10: Clean Code: A Handbook; current stock: 80; expected unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:02</td>
+				<td>
+Excel quantity: 2; requested quantity: 2; expected behavior: Valid									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:05</td>
+				<td>
+Initial quantity: 1; added exactly once from home and verified completion									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:06</td>
+				<td>
+Completed cart Plus updates to requested quantity 2									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:06</td>
+				<td>
+Expected product: Clean Code: A Handbook; actual product: Clean Code: A Handbook									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:06</td>
+				<td>
+Expected quantity: 2; actual quantity: 2; navbar count: 2; summary item count: 2									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:06</td>
+				<td>
+Expected unit price: 39.99; actual unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:06</td>
+				<td>
+Expected subtotal: 79.98; actual subtotal: 79.98; summary amount: 79.98									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:06</td>
+				<td>
+Expected total: 79.98; actual total: 79.98; shipping: Free									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:08</td>
+				<td>
+Cleanup verified: dedicated cart empty, successful GET, no product rows, exact empty message and navbar count zero									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>19:15:08</td>
+				<td>
+The requested quantity behavior matched the expected result and cart cleanup succeeded									</td>
+			</tr>
+	</tbody>
+</table>
+											</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<h5 class="card-title">
+						<div class="node">TC2 - Update to Multiple Units</div>
+						<div class="status-avatar float-right pass-bg">
+							<i class="fa fa-check text-white"></i>
+                        </div>
+					</h5>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+						
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:08</td>
+				<td>
+Source Excel row: 3									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:09</td>
+				<td>
+Established an independently verified empty cart baseline									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:11</td>
+				<td>
+Product ID 10: Clean Code: A Handbook; current stock: 80; expected unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:11</td>
+				<td>
+Excel quantity: 5; requested quantity: 5; expected behavior: Valid									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:13</td>
+				<td>
+Initial quantity: 1; added exactly once from home and verified completion									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:15</td>
+				<td>
+Completed cart Plus updates to requested quantity 5									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:15</td>
+				<td>
+Expected product: Clean Code: A Handbook; actual product: Clean Code: A Handbook									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:15</td>
+				<td>
+Expected quantity: 5; actual quantity: 5; navbar count: 5; summary item count: 5									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:15</td>
+				<td>
+Expected unit price: 39.99; actual unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:15</td>
+				<td>
+Expected subtotal: 199.95; actual subtotal: 199.95; summary amount: 199.95									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:15</td>
+				<td>
+Expected total: 199.95; actual total: 199.95; shipping: Free									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:17</td>
+				<td>
+Cleanup verified: dedicated cart empty, successful GET, no product rows, exact empty message and navbar count zero									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>19:15:17</td>
+				<td>
+The requested quantity behavior matched the expected result and cart cleanup succeeded									</td>
+			</tr>
+	</tbody>
+</table>
+											</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<h5 class="card-title">
+						<div class="node">TC3 - Reject Zero Quantity</div>
+						<div class="status-avatar float-right pass-bg">
+							<i class="fa fa-check text-white"></i>
+                        </div>
+					</h5>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+						
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:17</td>
+				<td>
+Source Excel row: 4									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:18</td>
+				<td>
+Established an independently verified empty cart baseline									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:18</td>
+				<td>
+Product ID 10: Clean Code: A Handbook; current stock: 80; expected unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:18</td>
+				<td>
+Excel quantity: 0; requested quantity: 0; expected behavior: Invalid									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:22</td>
+				<td>
+Initial quantity: 1; attempted zero is prevented by the disabled cart Minus control									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:23</td>
+				<td>
+Expected product: Clean Code: A Handbook; actual product: Clean Code: A Handbook									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:23</td>
+				<td>
+Expected quantity: 1; actual quantity: 1; navbar count: 1; summary item count: 1									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:23</td>
+				<td>
+Expected unit price: 39.99; actual unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:23</td>
+				<td>
+Expected subtotal: 39.99; actual subtotal: 39.99; summary amount: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:23</td>
+				<td>
+Expected total: 39.99; actual total: 39.99; shipping: Free									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:23</td>
+				<td>
+Validation outcome: UI prevention verified; no zero request was submitted									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:29</td>
+				<td>
+Cleanup verified: dedicated cart empty, successful GET, no product rows, exact empty message and navbar count zero									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>19:15:29</td>
+				<td>
+The requested quantity behavior matched the expected result and cart cleanup succeeded									</td>
+			</tr>
+	</tbody>
+</table>
+											</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<h5 class="card-title">
+						<div class="node">TC4 - Reject Negative Quantity</div>
+						<div class="status-avatar float-right pass-bg">
+							<i class="fa fa-check text-white"></i>
+                        </div>
+					</h5>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+						
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:29</td>
+				<td>
+Source Excel row: 5									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:33</td>
+				<td>
+Established an independently verified empty cart baseline									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:33</td>
+				<td>
+Product ID 10: Clean Code: A Handbook; current stock: 80; expected unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:33</td>
+				<td>
+Excel quantity: -1; requested quantity: -1; expected behavior: Invalid									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:35</td>
+				<td>
+Initial quantity: 0 (verified empty cart); entered the requested number through the product details input									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:35</td>
+				<td>
+Completed the genuine Add request; HTTP 400; expected quantity: 0; expected subtotal and total: 0.00									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:36</td>
+				<td>
+Visible product feedback after response: none									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:36</td>
+				<td>
+Actual quantity: 0; unit price/subtotal/total are not displayed in the verified empty cart; expected unit price before Add: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:36</td>
+				<td>
+Validation outcome: HTTP 400 quantity validation and an unchanged empty persisted cart were verified; visible product feedback was logged before leaving the details page									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:36</td>
+				<td>
+Cleanup verified: dedicated cart empty, successful GET, no product rows, exact empty message and navbar count zero									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-check text-pass"></i></td>
+				<td>19:15:36</td>
+				<td>
+The requested quantity behavior matched the expected result and cart cleanup succeeded									</td>
+			</tr>
+	</tbody>
+</table>
+											</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<h5 class="card-title">
+						<div class="node">TC5 - Reject Quantity Above Stock</div>
+						<div class="status-avatar float-right fail-bg">
+							<i class="fa fa-times text-white"></i>
+                        </div>
+					</h5>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+						
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:36</td>
+				<td>
+Source Excel row: 6									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:37</td>
+				<td>
+Established an independently verified empty cart baseline									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:37</td>
+				<td>
+Product ID 10: Clean Code: A Handbook; current stock: 80; expected unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:37</td>
+				<td>
+Excel quantity: Stock+1; requested quantity: 81; expected behavior: Invalid									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:37</td>
+				<td>
+Stock+1 is resolved from the current product stock for this record									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:39</td>
+				<td>
+Initial quantity: 80; initial displayed subtotal: 3159.21; initial displayed total: 3159.21; independently correct initial amount: 3199.20									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:40</td>
+				<td>
+Cart Plus request completed with HTTP 200; expected preserved quantity: 80; actual quantity: 81; navbar count: 81; summary count: 81									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:40</td>
+				<td>
+Expected unit price: 39.99; actual unit price: 39.99; independently expected subtotal for retained quantity: 3199.20; actual subtotal: 3199.20; independently expected total: 3199.20; actual total: 3199.20									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-times text-fail"></i></td>
+				<td>19:15:40</td>
+				<td>
+Assertion failed. Expected condition to be true.
+Quantity 81 exceeds stock 80 and must be rejected; actual HTTP 200, persisted quantity 81
+
+actual: false
+
+Assert.IsTrue(IsQuantityRejection(response))									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:45</td>
+				<td>
+Cleanup verified: dedicated cart empty, successful GET, no product rows, exact empty message and navbar count zero									</td>
+			</tr>
+	</tbody>
+</table>
+						<img class='r-img' title='' onerror='this.style.display="none"' data-featherlight='ScreenShots/75218ecd-4d46-4b9f-85b0-a61eddc17ec7_image.png' src='ScreenShots/75218ecd-4d46-4b9f-85b0-a61eddc17ec7_image.png' data-src='ScreenShots/75218ecd-4d46-4b9f-85b0-a61eddc17ec7_image.png'>					</div>
+				</div>
+			</div>
+			<div class="card">
+				<div class="card-header" role="tab">
+					<h5 class="card-title">
+						<div class="node">TC6 - Verify Subtotal Above Ten Units</div>
+						<div class="status-avatar float-right fail-bg">
+							<i class="fa fa-times text-white"></i>
+                        </div>
+					</h5>
+				</div>
+				<div class="collapse">
+					<div class="card-body">
+						
+<table class="table table-sm">
+	<thead><tr>
+		<th class="status-col">Status</th>
+		<th class="timestamp-col">Timestamp</th>
+		<th class="details-col">Details</th>
+	</tr></thead>
+	<tbody>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:45</td>
+				<td>
+Source Excel row: 7									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:46</td>
+				<td>
+Established an independently verified empty cart baseline									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:47</td>
+				<td>
+Product ID 10: Clean Code: A Handbook; current stock: 80; expected unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:47</td>
+				<td>
+Excel quantity: 11; requested quantity: 11; expected behavior: Valid									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:52</td>
+				<td>
+Initial quantity: 1; added exactly once from home and verified completion									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:59</td>
+				<td>
+Completed cart Plus updates to requested quantity 11									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:59</td>
+				<td>
+Expected product: Clean Code: A Handbook; actual product: Clean Code: A Handbook									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:59</td>
+				<td>
+Expected quantity: 11; actual quantity: 11; navbar count: 11; summary item count: 11									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:59</td>
+				<td>
+Expected unit price: 39.99; actual unit price: 39.99									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:59</td>
+				<td>
+Expected subtotal: 439.89; actual subtotal: 399.90; summary amount: 399.90									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:15:59</td>
+				<td>
+Expected total: 439.89; actual total: 399.90; shipping: Free									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-times text-fail"></i></td>
+				<td>19:15:59</td>
+				<td>
+Assertion failed. Expected values to be equal.
+Expected subtotal 439.89, actual 399.90
+
+expected: 439.89
+actual:   399.90
+
+Assert.AreEqual(expectedSubtotal, subtotal)									</td>
+			</tr>
+			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:16:02</td>
+				<td>
+Cleanup verified: dedicated cart empty, successful GET, no product rows, exact empty message and navbar count zero									</td>
+			</tr>
+	</tbody>
+</table>
+						<img class='r-img' title='' onerror='this.style.display="none"' data-featherlight='ScreenShots/3388e744-3a47-44f1-a232-4fb2a0c515ff_image.png' src='ScreenShots/3388e744-3a47-44f1-a232-4fb2a0c515ff_image.png' data-src='ScreenShots/3388e744-3a47-44f1-a232-4fb2a0c515ff_image.png'>					</div>
+				</div>
+			</div>
+	</div>
+
+</div>
+						</div>
+					</li>
+					<li class="test-item" status="pass" author="" device="" tag="" test-id="9"> 
+						<div class="status-avatar pass-bg">
+							<i class="fa fa-check text-white"></i>
+						</div>
+						<div class="open-test">
+							<div class="test-detail"> 
 								<p class="name">SEL-03 – Data-Driven Product Search</p> 
-								<p class="duration text-sm">0h:0m:7s+389ms</p> 
-								<span class="datetime">02:06:58 AM</span>
+								<p class="duration text-sm">0h:0m:2s+536ms</p> 
+								<span class="datetime">19:16:02 PM</span>
 							</div>
 						</div>
 						<div class="test-contents d-none">
@@ -128,9 +873,9 @@
 								<div class="p-v-10 d-inline-block">	
 									<div class="info">
 										<h5 class="test-status text-pass">SEL-03 – Data-Driven Product Search</h5>
-										<span class='badge badge-success'>12-Dec-26 02:06:58</span>
-										<span class='badge badge-danger'>12-Dec-26 02:07:06</span>
-										<span class='badge badge-default'>0h:0m:7s+389ms</span>
+										<span class='badge badge-success'>12-Dec-26 19:16:02</span>
+										<span class='badge badge-danger'>12-Dec-26 19:16:05</span>
+										<span class='badge badge-default'>0h:0m:2s+536ms</span>
 									</div>
 																		<div class="m-t-10 m-l-5">
 										Verify matching products and no results behavior using Excel search keywords.
@@ -161,49 +906,49 @@
 	<tbody>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:02</td>
+				<td>19:16:02</td>
 				<td>
 Source Excel row: 2									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:02</td>
+				<td>19:16:02</td>
 				<td>
 Loaded test case TC1.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:02</td>
+				<td>19:16:02</td>
 				<td>
 Search keyword: laptop									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:02</td>
+				<td>19:16:02</td>
 				<td>
 Navigated to the home page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:03</td>
+				<td>19:16:03</td>
 				<td>
 Submitted the product search.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:03</td>
+				<td>19:16:03</td>
 				<td>
 Number of displayed products: 1									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:03</td>
+				<td>19:16:03</td>
 				<td>
 Verified matching product: Laptop Pro 15"									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-check text-pass"></i></td>
-				<td>02:07:03</td>
+				<td>19:16:03</td>
 				<td>
 The actual search result matched the expected result.									</td>
 			</tr>
@@ -233,55 +978,55 @@ The actual search result matched the expected result.									</td>
 	<tbody>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:03</td>
+				<td>19:16:03</td>
 				<td>
 Source Excel row: 3									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:03</td>
+				<td>19:16:03</td>
 				<td>
 Loaded test case TC2.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:03</td>
+				<td>19:16:03</td>
 				<td>
 Search keyword: software									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:04</td>
+				<td>19:16:03</td>
 				<td>
 Navigated to the home page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 Submitted the product search.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 Number of displayed products: 2									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 Verified matching product: Clean Code: A Handbook									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 Verified matching product: Design Patterns									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-check text-pass"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 The actual search result matched the expected result.									</td>
 			</tr>
@@ -311,49 +1056,49 @@ The actual search result matched the expected result.									</td>
 	<tbody>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 Source Excel row: 4									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 Loaded test case TC3.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 Search keyword: zzzxqvnosuchproductsel03									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:05</td>
+				<td>19:16:04</td>
 				<td>
 Navigated to the home page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:06</td>
+				<td>19:16:05</td>
 				<td>
 Submitted the product search.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:06</td>
+				<td>19:16:05</td>
 				<td>
 Number of displayed products: 0									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:06</td>
+				<td>19:16:05</td>
 				<td>
 Verified that no products were found.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-check text-pass"></i></td>
-				<td>02:07:06</td>
+				<td>19:16:05</td>
 				<td>
 The actual search result matched the expected result.									</td>
 			</tr>
@@ -367,15 +1112,15 @@ The actual search result matched the expected result.									</td>
 </div>
 						</div>
 					</li>
-					<li class="test-item" status="pass" author="" device="" tag="" test-id="5"> 
+					<li class="test-item" status="pass" author="" device="" tag="" test-id="13"> 
 						<div class="status-avatar pass-bg">
 							<i class="fa fa-check text-white"></i>
 						</div>
 						<div class="open-test">
 							<div class="test-detail"> 
 								<p class="name">SEL-04 – Product Category Verification</p> 
-								<p class="duration text-sm">0h:0m:1s+758ms</p> 
-								<span class="datetime">02:07:06 AM</span>
+								<p class="duration text-sm">0h:0m:2s+124ms</p> 
+								<span class="datetime">19:16:05 PM</span>
 							</div>
 						</div>
 						<div class="test-contents d-none">
@@ -383,9 +1128,9 @@ The actual search result matched the expected result.									</td>
 								<div class="p-v-10 d-inline-block">	
 									<div class="info">
 										<h5 class="test-status text-pass">SEL-04 – Product Category Verification</h5>
-										<span class='badge badge-success'>12-Dec-26 02:07:06</span>
-										<span class='badge badge-danger'>12-Dec-26 02:07:08</span>
-										<span class='badge badge-default'>0h:0m:1s+758ms</span>
+										<span class='badge badge-success'>12-Dec-26 19:16:05</span>
+										<span class='badge badge-danger'>12-Dec-26 19:16:07</span>
+										<span class='badge badge-default'>0h:0m:2s+124ms</span>
 									</div>
 																		<div class="m-t-10 m-l-5">
 										Verify category filtering and compare displayed products with database records.
@@ -403,79 +1148,79 @@ The actual search result matched the expected result.									</td>
 	<tbody>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:06</td>
+				<td>19:16:05</td>
 				<td>
 Selected test category: Books									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:07</td>
+				<td>19:16:06</td>
 				<td>
 Number of products retrieved from the database: 4									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:07</td>
+				<td>19:16:06</td>
 				<td>
 Navigated to the home page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:07</td>
+				<td>19:16:06</td>
 				<td>
 Applied the Books category filter.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:07</td>
+				<td>19:16:07</td>
 				<td>
 Verified the selected category.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:07</td>
+				<td>19:16:07</td>
 				<td>
 Number of displayed product cards: 4									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:07</td>
+				<td>19:16:07</td>
 				<td>
 Verified the UI product count against the database.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Verified product ID 10: Clean Code: A Handbook — BOOKS									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Verified product ID 11: Design Patterns — BOOKS									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Verified product ID 13: Introduction to Algorithms — BOOKS									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Verified product ID 12: The Pragmatic Programmer — BOOKS									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Verified that all displayed products exactly match the database records.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-check text-pass"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Product category verification completed successfully.									</td>
 			</tr>
@@ -485,15 +1230,15 @@ Product category verification completed successfully.									</td>
 </div>    
 						</div>
 					</li>
-					<li class="test-item" status="pass" author="" device="" tag="" test-id="6"> 
+					<li class="test-item" status="pass" author="" device="" tag="" test-id="14"> 
 						<div class="status-avatar pass-bg">
 							<i class="fa fa-check text-white"></i>
 						</div>
 						<div class="open-test">
 							<div class="test-detail"> 
 								<p class="name">SEL-01 – Data-Driven Login</p> 
-								<p class="duration text-sm">0h:0m:9s+107ms</p> 
-								<span class="datetime">02:07:08 AM</span>
+								<p class="duration text-sm">0h:0m:3s+253ms</p> 
+								<span class="datetime">19:16:07 PM</span>
 							</div>
 						</div>
 						<div class="test-contents d-none">
@@ -501,9 +1246,9 @@ Product category verification completed successfully.									</td>
 								<div class="p-v-10 d-inline-block">	
 									<div class="info">
 										<h5 class="test-status text-pass">SEL-01 – Data-Driven Login</h5>
-										<span class='badge badge-success'>12-Dec-26 02:07:08</span>
-										<span class='badge badge-danger'>12-Dec-26 02:07:17</span>
-										<span class='badge badge-default'>0h:0m:9s+107ms</span>
+										<span class='badge badge-success'>12-Dec-26 19:16:07</span>
+										<span class='badge badge-danger'>12-Dec-26 19:16:10</span>
+										<span class='badge badge-default'>0h:0m:3s+253ms</span>
 									</div>
 																		<div class="m-t-10 m-l-5">
 										Verify login behavior for valid, invalid, and empty credentials.
@@ -534,37 +1279,37 @@ Product category verification completed successfully.									</td>
 	<tbody>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Source Excel row: 2									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Loaded test case TC1.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:08</td>
+				<td>19:16:07</td>
 				<td>
 Navigated to login page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:10</td>
+				<td>19:16:08</td>
 				<td>
 Attempted to submit the login form.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:10</td>
+				<td>19:16:08</td>
 				<td>
 Redirected to the home page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-check text-pass"></i></td>
-				<td>02:07:11</td>
+				<td>19:16:08</td>
 				<td>
 The actual result matched the expected result.									</td>
 			</tr>
@@ -594,31 +1339,37 @@ The actual result matched the expected result.									</td>
 	<tbody>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:11</td>
+				<td>19:16:08</td>
 				<td>
 Source Excel row: 3									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:11</td>
+				<td>19:16:08</td>
 				<td>
 Loaded test case TC2.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:11</td>
+				<td>19:16:09</td>
 				<td>
 Navigated to login page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:13</td>
+				<td>19:16:09</td>
 				<td>
 Attempted to submit the login form.									</td>
 			</tr>
 			<tr class="event-row">
+				<td><i class="fa fa-info text-info"></i></td>
+				<td>19:16:10</td>
+				<td>
+Verified login error: Invalid email or password.									</td>
+			</tr>
+			<tr class="event-row">
 				<td><i class="fa fa-check text-pass"></i></td>
-				<td>02:07:14</td>
+				<td>19:16:10</td>
 				<td>
 The actual result matched the expected result.									</td>
 			</tr>
@@ -648,31 +1399,31 @@ The actual result matched the expected result.									</td>
 	<tbody>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:14</td>
+				<td>19:16:10</td>
 				<td>
 Source Excel row: 4									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:14</td>
+				<td>19:16:10</td>
 				<td>
 Loaded test case TC3.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:16</td>
+				<td>19:16:10</td>
 				<td>
 Navigated to login page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:17</td>
+				<td>19:16:10</td>
 				<td>
 Attempted to submit the login form.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-check text-pass"></i></td>
-				<td>02:07:17</td>
+				<td>19:16:10</td>
 				<td>
 The actual result matched the expected result.									</td>
 			</tr>
@@ -686,15 +1437,15 @@ The actual result matched the expected result.									</td>
 </div>
 						</div>
 					</li>
-					<li class="test-item" status="pass" author="" device="" tag="" test-id="10"> 
+					<li class="test-item" status="pass" author="" device="" tag="" test-id="18"> 
 						<div class="status-avatar pass-bg">
 							<i class="fa fa-check text-white"></i>
 						</div>
 						<div class="open-test">
 							<div class="test-detail"> 
 								<p class="name">SEL-02 – Customer Registration and Login</p> 
-								<p class="duration text-sm">0h:0m:5s+528ms</p> 
-								<span class="datetime">02:07:18 AM</span>
+								<p class="duration text-sm">0h:0m:2s+692ms</p> 
+								<span class="datetime">19:16:10 PM</span>
 							</div>
 						</div>
 						<div class="test-contents d-none">
@@ -702,9 +1453,9 @@ The actual result matched the expected result.									</td>
 								<div class="p-v-10 d-inline-block">	
 									<div class="info">
 										<h5 class="test-status text-pass">SEL-02 – Customer Registration and Login</h5>
-										<span class='badge badge-success'>12-Dec-26 02:07:18</span>
-										<span class='badge badge-danger'>12-Dec-26 02:07:23</span>
-										<span class='badge badge-default'>0h:0m:5s+528ms</span>
+										<span class='badge badge-success'>12-Dec-26 19:16:10</span>
+										<span class='badge badge-danger'>12-Dec-26 19:16:13</span>
+										<span class='badge badge-default'>0h:0m:2s+692ms</span>
 									</div>
 																		<div class="m-t-10 m-l-5">
 										Verify customer registration with a unique email and subsequent login.
@@ -722,73 +1473,73 @@ The actual result matched the expected result.									</td>
 	<tbody>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:18</td>
+				<td>19:16:10</td>
 				<td>
 Loaded customer registration data from Excel.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:18</td>
+				<td>19:16:10</td>
 				<td>
-Generated unique email: ayasati_21b39a6874804122af859c67204d4db0@test.com									</td>
+Generated unique email: rahafsaleh_956e4da57a93447ebb743e070fa212f5@test.com									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:18</td>
+				<td>19:16:11</td>
 				<td>
 Navigated to the registration page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:20</td>
+				<td>19:16:11</td>
 				<td>
 Submitted the customer registration form.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:21</td>
+				<td>19:16:12</td>
 				<td>
 Redirected to the home page after registration.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:21</td>
+				<td>19:16:12</td>
 				<td>
 Verified the registered customer account.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:21</td>
+				<td>19:16:12</td>
 				<td>
 Cleared the automatic login session.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:22</td>
+				<td>19:16:12</td>
 				<td>
 Navigated to the login page.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:22</td>
+				<td>19:16:12</td>
 				<td>
 Submitted the login form using the new customer credentials.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:23</td>
+				<td>19:16:13</td>
 				<td>
 Redirected to the home page after login.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-info text-info"></i></td>
-				<td>02:07:23</td>
+				<td>19:16:13</td>
 				<td>
 Verified the logged-in customer identity.									</td>
 			</tr>
 			<tr class="event-row">
 				<td><i class="fa fa-check text-pass"></i></td>
-				<td>02:07:23</td>
+				<td>19:16:13</td>
 				<td>
 Customer registration and subsequent login completed successfully.									</td>
 			</tr>
@@ -816,7 +1567,7 @@ Customer registration and subsequent login completed successfully.									</td>
         </div>
     </div>
 </div>
-										<div class="container-fluid p-4 dashboard-view">
+										<div id="dashboard" class="container-fluid p-4 dashboard-view">
 	<div class="row">
 		<div class="col-sm-12 col-md-6">
 			<div class="card">
@@ -829,11 +1580,11 @@ Customer registration and subsequent login completed successfully.									</td>
 	                </div>
 	            </div>
 	            <div class="card-footer">
-	                <div><small data-tooltip='100%'>
-	                    <b>4</b> tests passed
+	                <div><small data-tooltip='83.33333333333334%'>
+	                    <b>5</b> tests passed
                     </small></div>
 	                <div>
-	                    <small data-tooltip='0%'><b>0</b> tests failed, 
+	                    <small data-tooltip='16.666666666666664%'><b>1</b> tests failed, 
 	                    <b data-tooltip='0%'>0</b> others
 	                    </small>
                     </div>
@@ -851,9 +1602,9 @@ Customer registration and subsequent login completed successfully.									</td>
 	                </div>
 	            </div>
 	            <div class="card-footer">
-	                <div><small data-tooltip='100%'><b>6</b> steps passed</small></div>
+	                <div><small data-tooltip='83.33333333333334%'><b>10</b> steps passed</small></div>
 	                <div>
-	                    <small data-tooltip='0%'><b>0</b> steps failed, 
+	                    <small data-tooltip='16.666666666666664%'><b>2</b> steps failed, 
 	                    <b data-tooltip='0%'>0</b> others
 	                    </small>
                     </div>
@@ -868,10 +1619,10 @@ Customer registration and subsequent login completed successfully.									</td>
 	                <div class="media justify-content-between">
 						<div>
 							<h6 class="card-title">Tests</h6>
-							<h2 class="font-size-28 font-weight-light">4</h2>
+							<h2 class="font-size-28 font-weight-light">6</h2>
 							<span class="text-semibold text-success font-size-15">
 							<i class="ti-arrow-up font-size-11"></i> 
-								<span>100%</span>
+								<span>83.33%</span>
 							</span>
 						</div>
 						<div class="align-self-end">
@@ -887,10 +1638,10 @@ Customer registration and subsequent login completed successfully.									</td>
 	                <div class="media justify-content-between">
 						<div>
 							<h6 class="card-title">Steps</h6>
-							<h2 class="font-size-28 font-weight-light">6</h2>
+							<h2 class="font-size-28 font-weight-light">12</h2>
 							<span class="text-semibold text-success font-size-15">
 							<i class="ti-arrow-up font-size-11"></i> 
-								<span>100%</span>
+								<span>83.33%</span>
 							</span>
 						</div>
 						<div class="align-self-end">
@@ -906,7 +1657,7 @@ Customer registration and subsequent login completed successfully.									</td>
 	                <div class="media justify-content-between">
 						<div>
 							<h6 class="card-title">Start</h6>
-							<h6 class="font-weight-light">12-Dec-26 02:06:57</h6>
+							<h6 class="font-weight-light">12-Dec-26 19:14:28</h6>
 							<span class="text-semibold text-success font-size-15">
 						</div>
 						<div class="align-self-end">
@@ -922,7 +1673,7 @@ Customer registration and subsequent login completed successfully.									</td>
 	                <div class="media justify-content-between">
 						<div>
 							<h6 class="card-title">Duration</h6>
-							<h6 class="font-weight-light">00:00:26.7287181</h6>
+							<h6 class="font-weight-light">00:01:45.7081019</h6>
 							<span class="text-semibold text-danger font-size-15">
 						</div>
 						<div class="align-self-end">
@@ -938,24 +1689,24 @@ Customer registration and subsequent login completed successfully.									</td>
 </div>
 <script>
 	var statusGroup = {
-    parentCount: 4,
-		passParent: 4,
-		failParent: 0,
+    parentCount: 6,
+		passParent: 5,
+		failParent: 1,
 		fatalParent: 0,
 		errorParent: 0,
 		warningParent: 0,
 		skipParent: 0,
-		exceptionsParent: 0,
-		childCount: 6,
-		passChild: 6,
-		failChild: 0,
+		exceptionsParent: 1,
+		childCount: 12,
+		passChild: 10,
+		failChild: 2,
 		fatalChild: 0,
 		errorChild: 0,
 		warningChild: 0,
 		skipChild: 0,
 		infoChild: 0,
 		debugChild: 0,
-		exceptionsChild: 0,
+		exceptionsChild: 2,
 		grandChildCount: 0,
 		passGrandChild: 0,
 		failGrandChild: 0,
