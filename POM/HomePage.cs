@@ -1,11 +1,7 @@
-using EduShopTest.Data;
+﻿using EduShopTest.Data;
 using EduShopTest.Helpers;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Linq;
 
 namespace EduShopTest.POM
 {
@@ -13,47 +9,44 @@ namespace EduShopTest.POM
     // Encapsulates product search, category filtering, and product information retrieval
     internal class HomePage
     {
-        private IWebDriver driver;
+        private readonly IWebDriver driver;
 
-        // Initializes the page object with the provided WebDriver instance
         public HomePage(IWebDriver driver)
         {
             this.driver = driver;
         }
 
         // Locators for the product search input and search button
-        private By searchInput = By.CssSelector(
+        private readonly By searchInput = By.CssSelector(
             "app-home .hero-search input[type='text']");
 
-        private By searchButton = By.CssSelector(
+        private readonly By searchButton = By.CssSelector(
             "app-home .hero-search button.btn-primary");
 
         // Locators for the product grid and individual product cards
-        private By productGrid = By.CssSelector(
+        private readonly By productGrid = By.CssSelector(
             "app-home .row.row-cols-1.row-cols-md-2.row-cols-lg-4.g-4");
 
-        private By productCards = By.CssSelector(
+        private readonly By productCards = By.CssSelector(
             "app-home .product-card");
 
-        // Locators for the product name and description within each card
-        private By productName = By.CssSelector(".card-title");
-        private By productDescription = By.CssSelector(".card-text");
+        private readonly By productName = By.CssSelector(".card-title");
+        private readonly By productDescription = By.CssSelector(".card-text");
 
         // Locators for the search result count and loading indicator
-        private By resultCount = By.CssSelector(
+        private readonly By resultCount = By.CssSelector(
             "app-home .filter-bar .text-end");
 
-        private By loadingIndicator = By.CssSelector(
+        private readonly By loadingIndicator = By.CssSelector(
             "app-home .spinner-overlay");
         // Locator for the category dropdown within the product filter bar
-        private By categoryDropdown = By.XPath(
+        private readonly By categoryDropdown = By.XPath(
             "//app-home//div[contains(@class,'filter-bar')]//select[option[@value='']]");
 
         // Locator for the category label displayed within each product card
-        private By productCategory = By.CssSelector(".category-badge");
+        private readonly By productCategory = By.CssSelector(".category-badge");
 
-        // Locator for the product details link containing the product identifier
-        private By productDetailsLink = By.CssSelector("a[href^='/products/']");
+        private readonly By productDetailsLink = By.CssSelector("a[href^='/products/']");
 
         // Selects a product category using its option value
         // Selecting a category automatically reloads the product results
@@ -166,6 +159,37 @@ namespace EduShopTest.POM
                     }
                 }
             }
+        }
+
+        // Select the product by its details link rather than its position in the grid
+        public IWebElement GetCartProduct(int productId)
+        {
+            return CommonMethods.WaitForVisibleElement(By.CssSelector(
+                $"app-home .product-card:has(a[href='/products/{productId}'])"));
+        }
+
+        public decimal GetUndiscountedPrice(int productId)
+        {
+            var card = GetCartProduct(productId);
+            if (card.FindElements(By.CssSelector(".price-discounted")).Count != 0)
+                throw new InvalidOperationException("The cart scenario requires an undiscounted product");
+            return CommonMethods.ParseMoney(card.FindElement(By.CssSelector("span.fw-bold.fs-5")).Text);
+        }
+
+        public bool IsCartProductAvailable(int productId)
+        {
+            return GetCartProduct(productId).FindElement(
+                By.CssSelector(".card-footer button.btn-primary")).Enabled;
+        }
+
+        // Deliver one click only because a repeated Add could increase the stored quantity
+        public void AddCartProductOnce(int productId, string name)
+        {
+            CommonMethods.ClickOnce(By.CssSelector(
+                $"app-home .product-card:has(a[href='/products/{productId}']) .card-footer button.btn-primary"));
+            CommonMethods.CreateFluentWait(driver).Until(d =>
+                d.FindElements(By.CssSelector("app-home .alert-success")).Any(e =>
+                    e.Displayed && e.Text.Trim() == $"\"{name}\" added to cart!"));
         }
 
         // Retrieves the total search result count displayed by the application

@@ -1,8 +1,5 @@
-using EduShopTest.Helpers;
+﻿using EduShopTest.Helpers;
 using OpenQA.Selenium;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace EduShopTest.POM
 {
@@ -12,7 +9,6 @@ namespace EduShopTest.POM
     {
         private IWebDriver _driver;
 
-        // Initializes the page object with the provided WebDriver instance
         public NavbarPage(IWebDriver driver)
         {
             _driver = driver;
@@ -20,8 +16,21 @@ namespace EduShopTest.POM
 
         // Locator for the authenticated user account dropdown
         // Scoped to the navbar component to avoid matching unrelated dropdowns
-        private By userDropdown = By.CssSelector(
+        private readonly By userDropdown = By.CssSelector(
             "app-navbar #navbarMain a.dropdown-toggle[data-bs-toggle='dropdown']");
+
+        private readonly By cartBadge = By.CssSelector("app-navbar a[href='/cart'] .badge");
+
+        public int GetCartCount()
+        {
+            var badges = _driver.FindElements(cartBadge);
+            return badges.Count == 0 ? 0 : int.Parse(badges.Single().Text.Trim());
+        }
+
+        public void WaitForCartCount(int expected)
+        {
+            CommonMethods.CreateFluentWait(_driver).Until(d => GetCartCount() == expected);
+        }
 
         // Checks whether the authenticated user account dropdown is displayed
         public bool IsUserLoggedIn()
