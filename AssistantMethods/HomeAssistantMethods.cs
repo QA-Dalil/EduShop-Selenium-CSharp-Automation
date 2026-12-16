@@ -1,15 +1,13 @@
-﻿using ClosedXML.Excel;
+using ClosedXML.Excel;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
 
 namespace EduShopTest.AssistantMethods
 {
-    // Contains reusable product search operations and Excel data-reading methods
-    // Acts as a bridge between HomePage and product search test methods
+    // Reads search cases and waits for product updates after search or filtering
     internal class HomeAssistantMethods
     {
-        // Reads product search test data from the specified Excel row
         public static TestSearch ReadSearchDataFromExcel(int row)
         {
             IXLWorksheet worksheet = CommonMethods.ReadExcel(GlobalConstants.SearchSheet);
@@ -20,7 +18,6 @@ namespace EduShopTest.AssistantMethods
             if (string.IsNullOrWhiteSpace(testCaseName))
                 throw new InvalidDataException($"Search row {row} requires TestCaseName");
 
-            // Column order follows the existing Excel worksheet
             return new TestSearch
             {
                 TestCaseId = worksheet.Cell(row, 1).GetString(),
@@ -30,40 +27,30 @@ namespace EduShopTest.AssistantMethods
             };
         }
 
-        // Performs a product search and waits for the updated search results
         public static void SearchForProduct(string keyword)
         {
             HomePage homePage = new HomePage(ManageDriver.driver);
 
-            // Wait for the initial product grid before submitting a new search
             homePage.WaitForSearchResults();
             var previousGrid = homePage.GetProductGrid();
 
-            // Enter the keyword and submit the search request
             homePage.EnterSearchKeyword(keyword);
             homePage.ClickSearchButton();
 
-            // Wait for the previous grid to disappear and the updated results to load
             homePage.WaitForPreviousGridToDisappear(previousGrid);
             homePage.WaitForSearchResults();
         }
 
-        // Selects a product category and waits for the updated product results
-        // Reuses the existing grid wait methods to prevent reading stale results
         public static void FilterByCategory(string categoryName)
         {
             HomePage homePage = new HomePage(ManageDriver.driver);
 
-            // Wait for the initial product grid to finish loading
             homePage.WaitForSearchResults();
 
-            // Capture the current grid before applying the category filter
             var previousGrid = homePage.GetProductGrid();
 
-            // Select the requested category to automatically reload the products
             homePage.SelectCategory(categoryName);
 
-            // Wait for the previous grid to disappear and the new results to load
             homePage.WaitForPreviousGridToDisappear(previousGrid);
             homePage.WaitForSearchResults();
         }

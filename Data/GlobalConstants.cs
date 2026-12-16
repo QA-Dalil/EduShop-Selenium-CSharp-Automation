@@ -44,5 +44,9 @@ namespace EduShopTest.Data
         // Wait timing and private configuration keys
         public const int WaitSeconds = 10;
         public const int PollMilliseconds = 500;
+
+        public const string ProductPathPrefix = "/products/";
+        public static string ProductPath(int id) => ProductPathPrefix + id;
+        public static string ProductUrl(int id) => baseUrl + ProductPath(id);
     }
 }
