@@ -1,3 +1,5 @@
+**Verified results:** SEL-01 through SEL-06: **15 cases, 13 passed, 2 failed** (BUG-01 and BUG-02). ExtentReports groups them into six scenarios: five passed and SEL-06 failed.
+
 <div align="center">
 
 # EduShop Selenium C# Automation
@@ -20,71 +22,57 @@
 
 </div>
 
-## Overview
+Selenium C# automation for [EduShop](https://github.com/BayanAlhassoun/E-Commerce-test-project-for-API---JMeter---Automation), with Page Objects, Excel-driven cases and PostgreSQL checks.
 
-UI automation for the [EduShop](https://github.com/BayanAlhassoun/E-Commerce-test-project-for-API---JMeter---Automation) storefront, covering accounts, products and carts with C#, MSTest, ClosedXML, Page Objects and ExtentReports.
+## Coverage
 
-## Coverage and verified results
+| Scenarios | Coverage | Cases |
+| --- | --- | ---: |
+| SEL-01–02 | Login validation, unique registration and separate login | 4 |
+| SEL-03–04 | Search, no results and database-backed category checks | 4 |
+| SEL-05–06 | Cart counts, prices, totals and quantity validation | 7 |
 
-The final local Chrome run on **12 December 2026** followed a database reset to the original seed.
+Three scenarios use `DynamicData`: 12 Excel rows have descriptive names and source-row logs. Each cart case creates its own customer and product, then cleans up the cart and product. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
 
-| Scenario | Coverage | Individual cases | MSTest result |
-| --- | --- | ---: | --- |
-| SEL-01 | Valid login, incorrect password and empty fields | 3 | Passed |
-| SEL-02 | Unique registration and a separate login | 1 | Passed |
-| SEL-03 | Product-name search, description search and no results | 3 | Passed |
-| SEL-04 | Books category compared with PostgreSQL records | 1 | Passed |
-| SEL-05 | Cart counts, unit price, subtotal and total | 1 | Passed |
-| SEL-06 | Quantities 2, 5, 0, -1, Stock+1 and 11 | 6 | Failed: 4 passed, 2 failed |
+## Application defects
 
-**MSTest: 5 passed, 1 failed. Individual cases: 13 passed, 2 failed.** The 12 Excel records produced 10 passed and 2 failed child nodes; three scenarios run standalone.
+SEL-06 retains four passing cases and two legitimate failures. Assertions remain unchanged.
 
-## Findings and evidence
-
-Both findings are **High / API / Open** in [Bug_List.xlsx](Bug_List.xlsx). Verified product: **Clean Code: A Handbook**, ID 10, **$39.99**, seeded stock **80**.
-
-| Bug | Expected behavior | Verified behavior |
+| Bug | Expected | Observed |
 | --- | --- | --- |
-| BUG-01 · SEL-06 / TC5 | Reject stock+1 and retain quantity 80 | HTTP 200; quantity **81** persisted after reloading |
-| BUG-02 · SEL-06 / TC6 | 11 × $39.99 = **$439.89** | Subtotal and total were **$399.90**, one unit short |
+| BUG-01 | Reject quantity above stock 20 | Quantity 21 returned HTTP 200 and persisted |
+| BUG-02 | 11 × $39.99 = $439.89 | Subtotal and total were $399.90 |
 
-Backend cart validation accepts excess stock, while pricing omits one unit above quantity ten. Correct assertions are preserved. Zero was prevented by the disabled Minus button; negative input through product details returned HTTP 400.
-
-| Stock boundary: quantity 81 accepted | Pricing: quantity 11 undercounted |
+| Above-stock update | Incorrect quantity-11 total |
 | --- | --- |
-| ![Cart retaining quantity 81 after an above-stock update](TestReport/ScreenShots/75218ecd-4d46-4b9f-85b0-a61eddc17ec7_image.png) | ![Cart showing quantity 11 with an incorrect total of 399.90](TestReport/ScreenShots/3388e744-3a47-44f1-a232-4fb2a0c515ff_image.png) |
+| ![Above-stock quantity accepted](TestReport/ScreenShots/e06faeff-181a-4232-a1b1-affbcf8cc2f0_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/84de3e8c-5dfd-4427-b51a-0216822f9e78_image.png) |
 
-## Test design
-
-- Dynamic Excel rows receive descriptive report nodes, and execution continues after individual failures.
-- Shared Fluent Wait and observed UI-request responses confirm completion without `Thread.Sleep` or repeated Add clicks.
-- Dedicated-customer carts are cleared between cases. Expected amounts use `decimal` and pre-add product prices; category checks use read-only PostgreSQL queries.
+Details and evidence links are in [Bug_List.xlsx](Bug_List.xlsx).
 
 ## Run locally
 
-1. Install **.NET 10 SDK** and **Chrome**; Selenium Manager resolves the driver.
-2. Start EduShop: frontend `localhost:4200`, backend `localhost:5000`, PostgreSQL host port `5433`.
-3. Configure the Windows user variable `EDUSHOP_TEST_DB_CONNECTION_STRING` for that database. Keep its value outside Git, then run from this repository:
+1. Install **.NET 10 SDK** and **Chrome**; Selenium Manager resolves the driver
+2. Start EduShop at frontend `localhost:4200`, API `localhost:5000` and PostgreSQL host port `5433`, with the seeded catalog
+3. Configure Windows user variables `EDUSHOP_TEST_DB_CONNECTION_STRING`, `EDUSHOP_ADMIN_EMAIL` and `EDUSHOP_ADMIN_PASSWORD`, then run:
 
 ```powershell
-$env:EDUSHOP_TEST_DB_CONNECTION_STRING =
-    [Environment]::GetEnvironmentVariable('EDUSHOP_TEST_DB_CONNECTION_STRING', 'User')
 dotnet test EduShopTest.slnx
 ```
 
-## Repository guide
+Credentials stay outside Git. Login cases generate unique emails from Excel templates; no existing customer is required. The command returns a nonzero exit code while the two application defects remain open.
+
+## Project structure
 
 ```text
-Data/                 Models and shared constants
-POM/                  Locators, UI interactions and page waits
-AssistantMethods/     Excel readers and reusable workflows
-Helpers/              Browser, waits, database and reporting
-TestMethods/          Six assignment scenarios and assertions
-TestData/TestData.xlsx Login, Register, Search and CartQuantity
-Bug_List.xlsx         Confirmed defects and automatic summary
-TestReport/           Final HTML report and two failure screenshots
+Data/              Models and configuration
+POM/               Page locators and interactions
+AssistantMethods/  Excel readers and reusable workflows
+Helpers/           Browser, waits, database and reporting
+TestMethods/       SEL-01 through SEL-06
+TestData/          Excel inputs
+TestReport/        HTML, failure images and TRX evidence
 ```
 
-Download `TestReport` and open `index.html` locally. No web server is required; CDN styling/charts need internet. Counts, links and folder portability were verified; visual HTML-browser verification remains pending.
+Open [the HTML report](TestReport/index.html) with its `ScreenShots` folder beside it. No server is required; CDN styling and charts need internet. The standalone SEL-01–SEL-06 run is saved under [execution evidence](TestReport/Results/SEL-01-06.trx).
 
-Related work: [Manual & API testing](https://github.com/QA-Dalil/EduShop-QA-Testing) · [Java automation](https://github.com/QA-Dalil/EduShop-Selenium-Java-Automation) · [JMeter performance testing](https://github.com/QA-Dalil/EduShop-JMeter-Performance-Testing)
+Related work: [Manual & API](https://github.com/QA-Dalil/EduShop-QA-Testing) · [Java](https://github.com/QA-Dalil/EduShop-Selenium-Java-Automation) · [JMeter](https://github.com/QA-Dalil/EduShop-JMeter-Performance-Testing)
