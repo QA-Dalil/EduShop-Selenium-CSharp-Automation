@@ -119,8 +119,6 @@ namespace EduShopTest.TestMethods
             }
         }
 
-        // Implements SEL-04 Product Category Verification
-        // Compares the displayed products with the actual PostgreSQL database records
         [TestMethod]
         public void TestProductCategoryVerification_SEL04()
         {
@@ -134,26 +132,22 @@ namespace EduShopTest.TestMethods
 
                 test.Log(Status.Info, $"Selected test category: {categoryName}");
 
-                // Retrieve the expected active products directly from the database
                 List<TestProduct> expectedProducts =
                     DatabaseHelper.GetProductsByCategory(categoryName);
 
                 test.Log(Status.Info,
                     $"Number of products retrieved from the database: {expectedProducts.Count}");
 
-                // Ensure that the selected category contains active products
                 Assert.IsTrue(expectedProducts.Count > 0,
                     "The selected category should contain active products in the database.");
 
-                // Ensure that the selected category fits within a single results page
+                // This category case currently checks one results page
                 Assert.IsTrue(expectedProducts.Count <= 12,
                     "The selected category exceeds the supported single-page test size.");
 
-                // Navigate to the home page with the default search and filter settings
                 CommonMethods.NavigateToURL(GlobalConstants.homePageUrl);
                 test.Log(Status.Info, "Navigated to the home page.");
 
-                // Apply the category filter and wait for the updated results
                 HomeAssistantMethods.FilterByCategory(categoryName);
                 test.Log(Status.Info, $"Applied the {categoryName} category filter.");
 
@@ -183,17 +177,14 @@ namespace EduShopTest.TestMethods
 
                 test.Log(Status.Info, "Verified the UI product count against the database.");
 
-                // Store displayed product IDs to detect duplicate or missing products
                 var displayedProductIds = new List<int>();
 
-                // Validate each displayed product against its corresponding database record
                 foreach (var product in displayedProducts)
                 {
                     int productId = homePage.GetProductId(product);
                     string productName = homePage.GetProductName(product);
                     string productCategory = homePage.GetProductCategory(product);
 
-                    // Verify that the displayed product belongs to the selected category
                     Assert.IsTrue(
                         string.Equals(
                             categoryName,
@@ -201,7 +192,6 @@ namespace EduShopTest.TestMethods
                             StringComparison.OrdinalIgnoreCase),
                         $"Product '{productName}' belongs to an unexpected category.");
 
-                    // Find the corresponding database record using the unique product ID
                     var expectedProduct = expectedProducts.FirstOrDefault(
                         p => p.ProductId == productId);
 
@@ -219,7 +209,6 @@ namespace EduShopTest.TestMethods
                         $"Verified product ID {productId}: {productName} — {productCategory}");
                 }
 
-                // Verify that the displayed product collection contains no duplicate IDs
                 Assert.AreEqual(
                     displayedProductIds.Count,
                     displayedProductIds.Distinct().Count(),
@@ -229,8 +218,7 @@ namespace EduShopTest.TestMethods
                     .Select(p => p.ProductId)
                     .ToList();
 
-                // Verify that no expected products are missing and no unexpected products are displayed
-                // Compare collections without requiring the same display order
+                // Compare membership without depending on product display order
                 CollectionAssert.AreEquivalent(
                     expectedProductIds,
                     displayedProductIds,
