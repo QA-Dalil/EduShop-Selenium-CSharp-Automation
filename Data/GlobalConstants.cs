@@ -48,5 +48,17 @@ namespace EduShopTest.Data
         public const string ProductPathPrefix = "/products/";
         public static string ProductPath(int id) => ProductPathPrefix + id;
         public static string ProductUrl(int id) => baseUrl + ProductPath(id);
+
+        public static readonly string adminPageUrl = baseUrl + "/admin";
+        public static readonly string apiBaseUrl = "http://localhost:5000";
+        // Routes shared by page navigation and response observation
+        public const string ProductApi = "/api/product";
+        public const string CartApi = "/api/cart";
+        public const string CartItemsApi = CartApi + "/items";
+        public const string AdminEmailVariable = "EDUSHOP_ADMIN_EMAIL";
+        public const string AdminPasswordVariable = "EDUSHOP_ADMIN_PASSWORD";
+        public const decimal NewProductPrice = 39.99m;
+        public const int NewProductStock = 20;
+        public const string NewProductDescription = "Unique product created by Selenium automation";
     }
 }

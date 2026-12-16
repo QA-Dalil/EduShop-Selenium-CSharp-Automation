@@ -37,5 +37,25 @@ namespace EduShopTest.AssistantMethods
             Assert.IsTrue(navbar.IsUserLoggedIn(), "The customer account dropdown must be visible");
             Assert.AreEqual(customer.FirstName, navbar.GetLoggedInUserName());
         }
+
+        public static void LoginAdmin(ExtentTest? test = null)
+        {
+            string email = ReadSetting(GlobalConstants.AdminEmailVariable);
+            string password = ReadSetting(GlobalConstants.AdminPasswordVariable);
+            CommonMethods.ClearSession();
+            CommonMethods.NavigateToURL(GlobalConstants.loginLink);
+            LoginAssistantMethods.FillLoginForm(new TestUser { Email = email, Password = password });
+            Assert.IsTrue(CommonMethods.WaitForUrl(GlobalConstants.adminPageUrl), "Admin login must reach the dashboard");
+            new AdminDashboardPage().WaitForReady();
+            test?.Info("Logged in as admin and verified the dashboard without reloading it");
+        }
+
+        private static string ReadSetting(string name)
+        {
+            string? value = Environment.GetEnvironmentVariable(name) ?? Environment.GetEnvironmentVariable(name, EnvironmentVariableTarget.User);
+            if (string.IsNullOrWhiteSpace(value))
+                throw new InvalidOperationException($"Configure the Windows user environment variable {name}");
+            return value;
+        }
     }
 }

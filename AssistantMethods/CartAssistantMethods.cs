@@ -1,4 +1,4 @@
-﻿using EduShopTest.Data;
+using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
 using System.Globalization;
@@ -114,6 +114,26 @@ namespace EduShopTest.AssistantMethods
         {
             return data.Quantity == "Stock+1" ? checked(stock + 1) :
                 int.Parse(data.Quantity, CultureInfo.InvariantCulture);
+        }
+
+        public static (string Name, decimal Price) AddOneFromHome(CartPage cart, int productId)
+        {
+            CommonMethods.NavigateToURL(GlobalConstants.homePageUrl);
+            HomeAssistantMethods.FilterByCategory(GlobalConstants.BooksCategory);
+            var home = new ProductListPage(ManageDriver.driver);
+            string name = home.GetProductName(home.GetCartProduct(productId));
+            decimal price = home.GetUndiscountedPrice(productId);
+            if (!home.IsCartProductAvailable(productId))
+                throw new InvalidOperationException("The selected product Add button is disabled");
+            cart.BeginOperation();
+            home.AddCartProductOnce(productId, name);
+            var response = cart.WaitForResponse(GlobalConstants.CartItemsApi);
+            if (response.Status != 200)
+                throw new InvalidOperationException($"Add to Cart returned HTTP {response.Status}");
+            new NavbarPage(ManageDriver.driver).WaitForCartCount(1);
+            cart.Open();
+            cart.WaitForQuantity(1);
+            return (name, price);
         }
     }
 }

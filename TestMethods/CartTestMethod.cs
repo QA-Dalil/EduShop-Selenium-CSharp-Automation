@@ -1,4 +1,4 @@
-﻿using AventStack.ExtentReports;
+using AventStack.ExtentReports;
 using EduShopTest.AssistantMethods;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
@@ -14,32 +14,12 @@ namespace EduShopTest.TestMethods
         public void TestShoppingCartVerification_SEL05()
         {
             var test = ReportManager.Extent.CreateTest("SEL-05 – Shopping Cart Verification");
-            var failures = new List<string>();
-            CartPage? cart = null;
-            try
+            ShoppingAssistantMethods.Run(test, (owned, customer, cart) =>
             {
-                CartAssistantMethods.EstablishCustomerSession();
-                test.Log(Status.Info, "Registered an isolated automation customer when needed and verified reusable login");
-                cart = new CartPage(ManageDriver.driver);
-                cart.Clear();
-                test.Log(Status.Info, "Initial quantity: 0; verified an empty dedicated cart through a successful cart response and the UI");
-                var product = CartAssistantMethods.AddOneFromHome(cart);
-                test.Log(Status.Info, $"Selected product ID {GlobalConstants.CartProductId}: {product.Name}; read home price {product.Price:F2} before one Add click");
-                test.Log(Status.Info, "Verified the exact product success notification, HTTP 200 Add response and navbar count 1");
-                VerifyCart(test, cart, product.Name, product.Price, 1);
-            }
-            catch (Exception ex)
-            {
-                ReportManager.FailTest(test, ex);
-                failures.Add(ex.Message);
-            }
-            finally
-            {
-                CleanupCart(cart, test, failures);
-                StopObserving(cart, test, failures);
-            }
-            Assert.AreEqual(0, failures.Count, string.Join(Environment.NewLine, failures));
-            test.Pass("Shopping cart contents, counts, prices and free shipping matched the independent expectations");
+                var product = CartAssistantMethods.AddOneFromHome(cart!, owned.Id);
+                test.Info("Added the owned product exactly once and verified its response, success message and navbar count");
+                VerifyCart(test, cart!, product.Name, product.Price, 1);
+            }, useCart: true);
         }
 
         [TestMethod]
