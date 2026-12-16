@@ -1,4 +1,4 @@
-﻿using AventStack.ExtentReports;
+using AventStack.ExtentReports;
 using AventStack.ExtentReports.Reporter;
 using EduShopTest.Data;
 using System.Text;
@@ -6,22 +6,32 @@ using AventStack.ExtentReports.Reporter.Configuration;
 
 namespace EduShopTest.Helpers
 {
-    // Manages the ExtentReports lifecycle throughout the automation project
-    // Responsible for report initialization, failure logging, screenshot attachments,
-    // and generating the final HTML report after test execution
+    // Owns report setup, scenario entries, failure evidence and final output
     internal class ReportManager
     {
-        // Shared ExtentReports instance used by all test classes
         public static ExtentReports Extent { get; private set; } = null!;
 
-        // Initializes the HTML report before test execution
-        // Called from AssemblyInitialize once before running all test cases
+        private static readonly Dictionary<string, ExtentTest> scenarios = new();
+
+        // Group independent Excel cases beneath one scenario entry
+        public static ExtentTest CreateDataCase(string scenario, string caseName, int row)
+        {
+            if (!scenarios.TryGetValue(scenario, out var parent))
+            {
+                parent = Extent.CreateTest(scenario);
+                scenarios.Add(scenario, parent);
+            }
+            var node = parent.CreateNode(caseName);
+            node.Info($"Source Excel row: {row}");
+            return node;
+        }
+
         public static void InitReport()
         {
+            scenarios.Clear();
             Directory.CreateDirectory(GlobalConstants.ReportPath);
             Directory.CreateDirectory(GlobalConstants.ScreenShotsPath);
 
-            // Configure the HTML reporter using the report path defined in GlobalConstants
             var htmlReporter = new ExtentHtmlReporter(
                 Path.Combine(GlobalConstants.ReportPath, GlobalConstants.ReportFileName));
             htmlReporter.Config.Encoding = "utf-8";
@@ -33,11 +43,9 @@ namespace EduShopTest.Helpers
             Extent.AttachReporter(htmlReporter);
         }
 
-        // Marks the test as failed and logs the exception message
-        // Captures and attaches a screenshot to help investigate the failure
         public static void FailTest(ExtentTest test, Exception ex)
         {
-            // Reporting must not replace the exception that the caller will rethrow or aggregate
+            // Preserve the original failure if reporting or screenshot capture also fails
             try
             {
                 test.Fail(ex.Message);
@@ -51,9 +59,12 @@ namespace EduShopTest.Helpers
             try
             {
                 string screenshotPath = CommonMethods.TakeScreenShot();
-                // Relative URLs keep failure evidence usable when the report folder is copied
+                // Relative image paths keep the complete report folder portable
                 string relativePath = Path.GetRelativePath(GlobalConstants.ReportPath, screenshotPath)
-                    .Replace(Path.DirectorySeparatorChar, '/');
+                    .Replace(
+                        Path.DirectorySeparatorChar,
+                        '/'
+                    );
                 test.AddScreenCaptureFromPath(relativePath);
             }
             catch (Exception screenshotException)
@@ -70,23 +81,24 @@ namespace EduShopTest.Helpers
             }
         }
 
-        // Writes all recorded test results and logs to the HTML report
-        // Called from AssemblyCleanup after all test cases have finished
         public static void FlushReport()
         {
             if (Extent == null) return;
             Extent.Flush();
 
-            // Version 4.1 always writes index.html even when the constructor receives another filename
+            // ExtentReports 4.1 writes index.html regardless of the requested filename
             string generatedPath = Path.Combine(GlobalConstants.ReportPath, "index.html");
             string reportPath = Path.Combine(GlobalConstants.ReportPath, GlobalConstants.ReportFileName);
             string html = File.ReadAllText(generatedPath, Encoding.UTF8);
 
-            // The existing dashboard is embedded in the SPA rather than a separate dashboard.html file
+            // The summary dashboard is embedded in the report rather than a separate file
             html = html.Replace("href=\"dashboard.html\"", "href=\"#dashboard\"")
                 .Replace("class=\"container-fluid p-4 dashboard-view\"",
                     "id=\"dashboard\" class=\"container-fluid p-4 dashboard-view\"")
-                .Replace("href=\"index.html\"", $"href=\"{GlobalConstants.ReportFileName}\"");
+                .Replace(
+                    "href=\"index.html\"",
+                    $"href=\"{GlobalConstants.ReportFileName}\""
+                );
 
             File.WriteAllText(reportPath, html, new UTF8Encoding(false));
             if (!string.Equals(generatedPath, reportPath, StringComparison.OrdinalIgnoreCase))

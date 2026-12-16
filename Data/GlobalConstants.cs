@@ -1,4 +1,4 @@
-﻿namespace EduShopTest.Data
+namespace EduShopTest.Data
 {
     // Centralizes application URLs, Excel test data settings,
     // and report paths used throughout the automation project
@@ -40,5 +40,9 @@
 
         // Environment variable containing the database connection string
         public const string DatabaseConnectionVariable = "EDUSHOP_TEST_DB_CONNECTION_STRING";
+
+        // Wait timing and private configuration keys
+        public const int WaitSeconds = 10;
+        public const int PollMilliseconds = 500;
     }
 }

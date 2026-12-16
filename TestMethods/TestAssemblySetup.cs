@@ -1,24 +1,27 @@
-﻿using EduShopTest.Helpers;
+using EduShopTest.Helpers;
 
 namespace EduShopTest.TestMethods
 {
-    // Manages the global setup and cleanup of the automation test assembly
-    // Ensures that the browser and reporting system are initialized and closed properly
+    // Initializes reporting and the shared browser, then closes both after the run
     [TestClass]
     public class TestAssemblySetup
     {
-        // Runs once before executing any test method in the assembly
-        // Prepares the browser and reporting environment for all test scenarios
         [AssemblyInitialize]
         public static void AssemblyInit(TestContext context)
         {
-            ManageDriver.MaximizeDriver();
-
             ReportManager.InitReport();
+            try
+            {
+                ManageDriver.MaximizeDriver();
+            }
+            catch (Exception ex)
+            {
+                ReportManager.FailTest(ReportManager.Extent.CreateTest("Browser initialization"), ex);
+                ReportManager.FlushReport();
+                throw;
+            }
         }
 
-        // Runs once after all test methods in the assembly have finished
-        // Releases browser resources and saves the final test execution report
         [AssemblyCleanup]
         public static void AssemblyCleanup()
         {
@@ -28,7 +31,7 @@ namespace EduShopTest.TestMethods
             }
             finally
             {
-                // Attempt to save results even when the browser session can no longer close normally
+                // Flush results even when browser shutdown fails
                 ReportManager.FlushReport();
             }
         }

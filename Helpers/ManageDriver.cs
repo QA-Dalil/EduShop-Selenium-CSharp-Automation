@@ -1,32 +1,26 @@
-﻿using OpenQA.Selenium;
+using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 
 namespace EduShopTest.Helpers
 {
-    // Manages the WebDriver lifecycle throughout the automation project
-    // Responsible for initializing, maximizing, and closing the browser
+    // Starts and closes the single Chrome instance used by the test run
     internal class ManageDriver
     {
-        // Shared WebDriver instance used by page objects and helper methods
         public static IWebDriver driver = null!;
 
-        // Initializes a new Chrome browser instance using ChromeOptions
         public static void InitDriver()
         {
-            ChromeOptions options = new ChromeOptions();
+            // Fluent Wait controls UI readiness without waiting for external images
+            ChromeOptions options = new ChromeOptions { PageLoadStrategy = PageLoadStrategy.Eager };
             driver = new ChromeDriver(options);
         }
 
-        // Initializes the browser and maximizes the window
-        // Provides a consistent browser window size during test execution
         public static void MaximizeDriver()
         {
             InitDriver();
             driver.Manage().Window.Maximize();
         }
 
-        // Closes all browser windows and terminates the WebDriver session
-        // Used during test cleanup to release browser resources
         public static void CloseDriver()
         {
             if (driver != null)

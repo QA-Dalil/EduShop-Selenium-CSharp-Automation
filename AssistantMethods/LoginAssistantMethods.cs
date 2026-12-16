@@ -1,38 +1,52 @@
-﻿using ClosedXML.Excel;
+using ClosedXML.Excel;
 using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
 
 namespace EduShopTest.AssistantMethods
 {
-    // Contains reusable login operations and Excel data-reading methods
-    // Acts as a bridge between the LoginPage and the login test methods
+    // Reads login cases and prepares an independent customer for each credentials case
     internal class LoginAssistantMethods
     {
-        // Fills and submits the login form using the provided TestUser data
         public static void FillLoginForm(TestUser user)
         {
             LoginPage loginPage = new LoginPage();
-
-            // Replace null values with empty strings to support empty-field test cases
             loginPage.EnterEmail(user.Email ?? "");
             loginPage.EnterPassword(user.Password ?? "");
             loginPage.ClickSubmitButton();
         }
 
-        // Reads login test data from a specific Excel row
-        // and returns it as a TestUser object for data-driven testing
+        public static TestUser PrepareLoginCustomer(TestUser scenario)
+        {
+            var customer = RegisterAssistantMethods.ReadRegisterDataFromExcel(CommonMethods.GetTestDataRows(GlobalConstants.RegisterSheet).First());
+            customer.Email = RegisterAssistantMethods.GenerateUniqueEmail(scenario.Email);
+            string correctPassword = scenario.Password;
+            // Create the account with the valid Excel password while retaining the incorrect login input
+            if (scenario.ExpectedResult == "InvalidCredentials")
+            {
+                var valid = CommonMethods.GetTestDataRows(GlobalConstants.LoginSheet).Select(ReadLoginDataFromExcel).FirstOrDefault(
+                    x => x.ExpectedResult == "Success"
+                );
+                if (valid == null || string.IsNullOrWhiteSpace(valid.Password))
+                    throw new InvalidDataException("Login data requires a valid customer password to prepare the incorrect-password case");
+                correctPassword = valid.Password;
+                if (correctPassword == scenario.Password)
+                    throw new InvalidDataException("The incorrect-password case must differ from the valid password");
+            }
+
+            customer.Password = correctPassword;
+            customer.ConfirmPassword = correctPassword;
+            CustomerAssistantMethods.RegisterCustomer(customer);
+            return customer;
+        }
+
         public static TestUser ReadLoginDataFromExcel(int row)
         {
             IXLWorksheet worksheet = CommonMethods.ReadExcel(GlobalConstants.LoginSheet);
-
             using var workbook = worksheet.Workbook;
-
             string testCaseName = worksheet.Cell(row, 5).GetString().Trim();
             if (string.IsNullOrWhiteSpace(testCaseName))
                 throw new InvalidDataException($"Login row {row} requires TestCaseName");
-
-            // Column order follows the existing Excel worksheet
             return new TestUser
             {
                 TestCaseId = worksheet.Cell(row, 1).GetString(),
