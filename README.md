@@ -1,4 +1,4 @@
-**Verified results:** SEL-01 through SEL-06: **15 cases, 13 passed, 2 failed** (BUG-01 and BUG-02). ExtentReports groups them into six scenarios: five passed and SEL-06 failed.
+**Verified results:** SEL-01 through SEL-07: **16 cases, 14 passed, 2 failed** (BUG-01 and BUG-02). SEL-07 passed alone and in regression. ExtentReports groups the run into seven scenarios: six passed and SEL-06 failed.
 
 <div align="center">
 
@@ -31,8 +31,9 @@ Selenium C# automation for [EduShop](https://github.com/BayanAlhassoun/E-Commerc
 | SEL-01–02 | Login validation, unique registration and separate login | 4 |
 | SEL-03–04 | Search, no results and database-backed category checks | 4 |
 | SEL-05–06 | Cart counts, prices, totals and quantity validation | 7 |
+| SEL-07 | Wishlist persistence and owned-item cleanup | 1 |
 
-Three scenarios use `DynamicData`: 12 Excel rows have descriptive names and source-row logs. Each cart case creates its own customer and product, then cleans up the cart and product. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
+Three scenarios use `DynamicData`: 12 Excel rows have descriptive names and source-row logs. Cart and wishlist cases create their own customers and products, then clean up their cart or wishlist items and products. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
 
 ## Application defects
 
@@ -45,7 +46,7 @@ SEL-06 retains four passing cases and two legitimate failures. Assertions remain
 
 | Above-stock update | Incorrect quantity-11 total |
 | --- | --- |
-| ![Above-stock quantity accepted](TestReport/ScreenShots/e06faeff-181a-4232-a1b1-affbcf8cc2f0_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/84de3e8c-5dfd-4427-b51a-0216822f9e78_image.png) |
+| ![Above-stock quantity accepted](TestReport/ScreenShots/20fc6c11-722c-48d1-9a3a-45d2db4d5838_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/09801ea1-574c-4e01-967f-d8beb5b81730_image.png) |
 
 Details and evidence links are in [Bug_List.xlsx](Bug_List.xlsx).
 
@@ -68,11 +69,11 @@ Data/              Models and configuration
 POM/               Page locators and interactions
 AssistantMethods/  Excel readers and reusable workflows
 Helpers/           Browser, waits, database and reporting
-TestMethods/       SEL-01 through SEL-06
+TestMethods/       SEL-01 through SEL-07
 TestData/          Excel inputs
 TestReport/        HTML, failure images and TRX evidence
 ```
 
-Open [the HTML report](TestReport/index.html) with its `ScreenShots` folder beside it. No server is required; CDN styling and charts need internet. The standalone SEL-01–SEL-06 run is saved under [execution evidence](TestReport/Results/SEL-01-06.trx).
+Open [the HTML report](TestReport/index.html) with its `ScreenShots` folder beside it. No server is required; CDN styling and charts need internet. The regression and standalone wishlist check are saved under [execution evidence](TestReport/Results/).
 
 Related work: [Manual & API](https://github.com/QA-Dalil/EduShop-QA-Testing) · [Java](https://github.com/QA-Dalil/EduShop-Selenium-Java-Automation) · [JMeter](https://github.com/QA-Dalil/EduShop-JMeter-Performance-Testing)
