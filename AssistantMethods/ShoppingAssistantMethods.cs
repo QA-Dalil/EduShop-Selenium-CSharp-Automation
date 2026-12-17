@@ -11,7 +11,8 @@ namespace EduShopTest.AssistantMethods
         public static void Run(
             ExtentTest test,
             Action<TestAdminProduct, TestUser, CartPage?> execute,
-            bool useCart = false
+            bool useCart = false,
+            Action? cleanup = null
         )
         {
             var product = new TestAdminProduct();
@@ -47,6 +48,19 @@ namespace EduShopTest.AssistantMethods
             }
             finally
             {
+                if (cleanup != null && customer != null)
+                {
+                    try
+                    {
+                        CustomerAssistantMethods.Login(customer);
+                        cleanup();
+                    }
+                    catch (Exception ex)
+                    {
+                        ReportManager.FailTest(test, ex);
+                        cleanupErrors.Add(ex);
+                    }
+                }
 
                 if (cart != null)
                 {
