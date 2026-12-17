@@ -49,5 +49,8 @@ namespace EduShopTest.Data
         public static readonly string ReportPath = Path.Combine(ProjectDir, "TestReport");
         public const string ReportFileName = "index.html";
         public static readonly string ScreenShotsPath = Path.Combine(ProjectDir, "TestReport", "ScreenShots");
+
+        public static readonly string wishlistPageUrl = baseUrl + "/wishlist";
+        public const string WishlistApi = "/api/wishlist";
     }
 }

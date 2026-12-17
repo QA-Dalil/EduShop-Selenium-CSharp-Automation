@@ -5,7 +5,7 @@ using System.Globalization;
 
 namespace EduShopTest.POM
 {
-    // Models product quantity and cart feedback
+    // Models product quantity, cart feedback and wishlist actions
     internal class ProductDetailsPage
     {
         private readonly IWebDriver driver;
@@ -65,6 +65,14 @@ namespace EduShopTest.POM
                     e => e.Displayed && e.Text.Trim() == "Added to cart!"
                 )
             );
+        }
+
+        private readonly By wishlist = By.CssSelector("app-product-detail .col-md-7 button.btn-outline-danger");
+        private readonly By success = By.CssSelector("app-product-detail .alert-success");
+        public void AddToWishlist()
+        {
+            CommonMethods.ClickOnce(wishlist);
+            CommonMethods.CreateFluentWait(driver).Until(d => d.FindElements(success).Any(e => e.Text.Trim() == "Added to wishlist!"));
         }
     }
 }
