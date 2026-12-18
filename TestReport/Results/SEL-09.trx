@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="43b5f96b-822c-4c62-95ca-69321a4e30a7" name="user@DESKTOP-O95S6B8 2026-12-19 02:23:57" runUser="DESKTOP-O95S6B8\user" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-19T02:23:57.6706438+03:00" queuing="2026-12-19T02:23:57.6706441+03:00" start="2026-12-19T02:22:36.1803415+03:00" finish="2026-12-19T02:24:37.8597247+03:00" />
+  <TestSettings name="default" id="bc848d60-d470-412b-8f53-d991e9f2ae1e">
+    <Deployment runDeploymentRoot="user_DESKTOP-O95S6B8_2026-12-19_02_23_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="349434f0-3cfe-4c31-8c3f-73128298e601" testId="1666de41-7b9f-8d59-9c09-4eb2ef67553e" testName="TestCheckoutValidation_SEL09 - TC2 - Checkout with Whitespace Address" computerName="DESKTOP-O95S6B8" duration="00:00:30.1275386" startTime="2026-12-19T02:23:57.6163851+03:00" endTime="2026-12-19T02:24:37.5987255+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="349434f0-3cfe-4c31-8c3f-73128298e601" />
+    <UnitTestResult executionId="f1c6bb81-45bc-4453-a73b-2311aa04d37f" testId="1b114cde-5a66-80ff-bdf3-22f9865a24b6" testName="TestCheckoutValidation_SEL09 - TC1 - Checkout with Missing Address" computerName="DESKTOP-O95S6B8" duration="00:00:58.2655065" startTime="2026-12-19T02:22:51.8653126+03:00" endTime="2026-12-19T02:23:57.5839934+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1c6bb81-45bc-4453-a73b-2311aa04d37f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestCheckoutValidation_SEL09 - TC2 - Checkout with Whitespace Address" storage="c:\users\user\appdata\local\temp\edushop-sel09-commits-987b98d61e3f47beb5ae3ae50293fb33\publish\bin\debug\net10.0\edushoptest.dll" id="1666de41-7b9f-8d59-9c09-4eb2ef67553e">
+      <Execution id="349434f0-3cfe-4c31-8c3f-73128298e601" />
+      <TestMethod codeBase="C:\Users\user\AppData\Local\Temp\edushop-sel09-commits-987b98d61e3f47beb5ae3ae50293fb33\publish\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestCheckoutValidation_SEL09" />
+    </UnitTest>
+    <UnitTest name="TestCheckoutValidation_SEL09 - TC1 - Checkout with Missing Address" storage="c:\users\user\appdata\local\temp\edushop-sel09-commits-987b98d61e3f47beb5ae3ae50293fb33\publish\bin\debug\net10.0\edushoptest.dll" id="1b114cde-5a66-80ff-bdf3-22f9865a24b6">
+      <Execution id="f1c6bb81-45bc-4453-a73b-2311aa04d37f" />
+      <TestMethod codeBase="C:\Users\user\AppData\Local\Temp\edushop-sel09-commits-987b98d61e3f47beb5ae3ae50293fb33\publish\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestCheckoutValidation_SEL09" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1666de41-7b9f-8d59-9c09-4eb2ef67553e" executionId="349434f0-3cfe-4c31-8c3f-73128298e601" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b114cde-5a66-80ff-bdf3-22f9865a24b6" executionId="f1c6bb81-45bc-4453-a73b-2311aa04d37f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

@@ -1,4 +1,4 @@
-**Verified results:** SEL-01 through SEL-08: **17 cases, 15 passed, 2 failed** (BUG-01 and BUG-02). SEL-08 passed alone and in regression. ExtentReports groups the run into eight scenarios: seven passed and SEL-06 failed.
+**Verified results:** SEL-01 through SEL-09: **19 cases, 17 passed, 2 failed** (BUG-01 and BUG-02). Both SEL-09 cases passed on their own and in regression. ExtentReports groups the run into nine scenarios: eight passed and SEL-06 failed.
 
 <div align="center">
 
@@ -33,14 +33,15 @@ Selenium C# automation for [EduShop](https://github.com/BayanAlhassoun/E-Commerc
 | SEL-05–06 | Cart counts, prices, totals and quantity validation | 7 |
 | SEL-07 | Wishlist persistence and owned-item cleanup | 1 |
 | SEL-08 | Checkout confirmation and My Orders total, status and contents | 1 |
+| SEL-09 | Checkout field validation from Excel | 2 |
 
-Three scenarios use `DynamicData`: 12 Excel rows have descriptive names and source-row logs. Shopping cases create their own customers and products, then clean up their cart or wishlist items and products. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
+Four scenarios use `DynamicData`: 14 Excel rows have descriptive names and source-row logs. Shopping cases create their own customers and products, then clean up their cart or wishlist items and products. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
 
 ## Application defects
 
 SEL-06 retains four passing cases and two legitimate failures. Assertions remain unchanged.
 
-An [earlier run](TestReport/Results/SEL-01-08-initial.trx) hit a SEL-06 cleanup timeout. The [isolated recheck](TestReport/Results/SEL-06-TC1-recheck.trx) passed, and the timeout did not recur in the final regression.
+During SEL-08 verification, an [earlier run](TestReport/Results/SEL-01-08-initial.trx) hit a SEL-06 cleanup timeout. Its [isolated recheck](TestReport/Results/SEL-06-TC1-recheck.trx) and subsequent regression did not reproduce it.
 
 | Bug | Expected | Observed |
 | --- | --- | --- |
@@ -49,7 +50,7 @@ An [earlier run](TestReport/Results/SEL-01-08-initial.trx) hit a SEL-06 cleanup 
 
 | Above-stock update | Incorrect quantity-11 total |
 | --- | --- |
-| ![Above-stock quantity accepted](TestReport/ScreenShots/e87f9797-cc87-4cd9-9ba6-b3886b354912_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/cc0cd413-c2b3-4e8d-824d-6a4e00c08ba4_image.png) |
+| ![Above-stock quantity accepted](TestReport/ScreenShots/15d628c2-ed52-40b0-8106-b70a7242df84_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/afab7474-9394-4894-92c7-4fcf17409b22_image.png) |
 
 Details and evidence links are in [Bug_List.xlsx](Bug_List.xlsx).
 
@@ -72,7 +73,7 @@ Data/              Models and configuration
 POM/               Page locators and interactions
 AssistantMethods/  Excel readers and reusable workflows
 Helpers/           Browser, waits, database and reporting
-TestMethods/       SEL-01 through SEL-08
+TestMethods/       SEL-01 through SEL-09
 TestData/          Excel inputs
 TestReport/        HTML, failure images and TRX evidence
 ```
