@@ -5,7 +5,7 @@ using EduShopTest.POM;
 
 namespace EduShopTest.AssistantMethods
 {
-    // Verifies checkout confirmation and the customer order details
+    // Reads checkout cases and verifies order creation and customer order details
     internal class CheckoutAssistantMethods
     {
 
@@ -39,6 +39,37 @@ namespace EduShopTest.AssistantMethods
             StringAssert.Contains(contents, order.ProductName);
             StringAssert.Contains(contents, "Qty: 1");
             StringAssert.Contains(contents, GlobalConstants.ShippingAddress);
+        }
+
+        public static TestCheckout ReadCheckoutDataFromExcel(int row)
+        {
+            var sheet = CommonMethods.ReadExcel(GlobalConstants.CheckoutSheet);
+            using var workbook = sheet.Workbook;
+            string[] headers =
+            {
+                "TestCaseId",
+                "ShippingAddress",
+                "PaymentMethod",
+                "ExpectedMessage",
+                "TestCaseName"
+            };
+            for (int c = 0; c < headers.Length; c++)
+                if (sheet.Cell(1, c + 1).GetString() != headers[c])
+                    throw new InvalidDataException($"Checkout column {c + 1} must be {headers[c]}");
+            var data = new TestCheckout
+            {
+                TestCaseId = sheet.Cell(row, 1).GetString().Trim(),
+                ShippingAddress = sheet.Cell(row, 2).GetString(),
+                PaymentMethod = sheet.Cell(row, 3).GetString().Trim(),
+                ExpectedMessage = sheet.Cell(row, 4).GetString().Trim(),
+                TestCaseName = sheet.Cell(row, 5).GetString().Trim()
+            };
+            if (string.IsNullOrWhiteSpace(data.TestCaseId)
+                || string.IsNullOrWhiteSpace(data.TestCaseName)
+                || string.IsNullOrWhiteSpace(data.PaymentMethod)
+                || string.IsNullOrWhiteSpace(data.ExpectedMessage))
+                throw new InvalidDataException($"Checkout row {row} requires ID, name, payment and expected message");
+            return data;
         }
     }
 }
