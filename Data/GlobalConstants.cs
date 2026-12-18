@@ -52,5 +52,9 @@ namespace EduShopTest.Data
 
         public static readonly string wishlistPageUrl = baseUrl + "/wishlist";
         public const string WishlistApi = "/api/wishlist";
+
+        public static readonly string checkoutPageUrl = baseUrl + "/checkout";
+        public const string ShippingAddress = "12 University Street, Amman, Jordan";
+        public const string PaymentMethod = "CashOnDelivery";
     }
 }
