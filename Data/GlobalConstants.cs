@@ -60,5 +60,7 @@ namespace EduShopTest.Data
         public static readonly string ordersPageUrl = baseUrl + "/orders";
         public const string OrderApi = "/api/order";
         public const string InitialOrderStatus = "Pending";
+
+        public const string CheckoutSheet = "Checkout";
     }
 }
