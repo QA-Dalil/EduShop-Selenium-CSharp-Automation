@@ -56,5 +56,9 @@ namespace EduShopTest.Data
         public static readonly string checkoutPageUrl = baseUrl + "/checkout";
         public const string ShippingAddress = "12 University Street, Amman, Jordan";
         public const string PaymentMethod = "CashOnDelivery";
+
+        public static readonly string ordersPageUrl = baseUrl + "/orders";
+        public const string OrderApi = "/api/order";
+        public const string InitialOrderStatus = "Pending";
     }
 }
