@@ -29,6 +29,8 @@ namespace EduShopTest.POM
             CommonMethods.CreateFluentWait(ManageDriver.driver).Until(d => d.FindElements(loading).Count == 0);
         }
 
+        public int GetCount() => ManageDriver.driver.FindElements(cards).Count;
+
         public void WaitForOrder(int id) => CommonMethods.WaitForVisibleElement(Order(id));
 
         public string GetStatus(int id) => CommonMethods.WaitForVisibleElement(CommonMethods.WaitForVisibleElement(Order(id)), status).Text.Trim();
