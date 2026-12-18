@@ -1,10 +1,11 @@
+using EduShopTest.Data;
 using EduShopTest.AssistantMethods;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
 
 namespace EduShopTest.TestMethods
 {
-    // Verifies wishlist persistence with independent test data
+    // Verifies wishlist persistence, checkout and customer order details
     [TestClass]
     public class CustomerJourneyTestMethod
     {
@@ -26,6 +27,18 @@ namespace EduShopTest.TestMethods
                 CollectionAssert.AreEqual(new[] { product.Name }, wishlist.GetNames().ToArray());
                 test.Info("Verified the same product in the persisted wishlist");
             }, cleanup: wishlist.ClearOwnedWishlist);
+        }
+
+        [TestMethod]
+        public void TestCheckoutAndMyOrders_SEL08()
+        {
+            var test = ReportManager.Extent.CreateTest("SEL-08 – Checkout and My Orders");
+            ShoppingAssistantMethods.Run(test, (product, customer, cart) =>
+            {
+                var order = CheckoutAssistantMethods.PlaceOrder(test, product, cart!);
+                CheckoutAssistantMethods.VerifyOrder(order, GlobalConstants.InitialOrderStatus);
+                test.Info($"Verified order #{order.Id}, its product, total, shipping address and Pending status");
+            }, useCart: true);
         }
     }
 }
