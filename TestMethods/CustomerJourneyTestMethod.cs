@@ -1,3 +1,4 @@
+using System.Text.Json;
 using EduShopTest.Data;
 using EduShopTest.AssistantMethods;
 using EduShopTest.Helpers;
@@ -5,7 +6,7 @@ using EduShopTest.POM;
 
 namespace EduShopTest.TestMethods
 {
-    // Verifies wishlist persistence, checkout and customer order details
+    // Verifies wishlist persistence, checkout validation and customer orders
     [TestClass]
     public class CustomerJourneyTestMethod
     {
@@ -38,6 +39,62 @@ namespace EduShopTest.TestMethods
                 var order = CheckoutAssistantMethods.PlaceOrder(test, product, cart!);
                 CheckoutAssistantMethods.VerifyOrder(order, GlobalConstants.InitialOrderStatus);
                 test.Info($"Verified order #{order.Id}, its product, total, shipping address and Pending status");
+            }, useCart: true);
+        }
+
+        public static IEnumerable<object[]> CheckoutCases => CommonMethods.GetExcelCases(GlobalConstants.CheckoutSheet, 5);
+        public static string CaseDisplayName(System.Reflection.MethodInfo method, object[] data) => CommonMethods.ExcelCaseDisplayName(method, data);
+        [TestMethod]
+        [DynamicData(nameof(CheckoutCases), DynamicDataDisplayName = nameof(CaseDisplayName))]
+        public void TestCheckoutValidation_SEL09(int row, string caseName)
+        {
+            var test = ReportManager.CreateDataCase("SEL-09 – Checkout Field Validation", caseName, row);
+            ShoppingAssistantMethods.Run(test, (product, customer, cart) =>
+            {
+                if (row == 0)
+                {
+                    CommonMethods.GetTestDataRows(GlobalConstants.CheckoutSheet);
+                    throw new InvalidDataException("Excel discovery failed");
+                }
+
+                var data = CheckoutAssistantMethods.ReadCheckoutDataFromExcel(row);
+                CartAssistantMethods.AddOneFromHome(cart!, product.Id);
+                var checkout = new CheckoutPage();
+                checkout.Open();
+                checkout.Fill(data);
+                string actual;
+                if (data.ShippingAddress.Length == 0)
+                {
+                    checkout.Submit();
+                    Assert.IsTrue(checkout.IsFormInvalid(), "A missing address must invalidate the shipping field");
+                    actual = checkout.GetRequiredMessage();
+                }
+                else
+                {
+                    var response = checkout.SubmitAndGetResponse();
+                    Assert.AreEqual(400, response.Status, "Invalid shipping data must return validation HTTP 400, not a server error");
+                    using var json = JsonDocument.Parse(response.Body);
+                    Assert.IsTrue(
+                        json.RootElement.TryGetProperty("errors", out var errors)
+                        && errors.TryGetProperty("ShippingAddress", out var messages)
+                        && messages.ValueKind == JsonValueKind.Array
+                        && messages.GetArrayLength() > 0,
+                        "The response must identify ShippingAddress validation errors"
+                    );
+                    actual = checkout.GetErrorMessage();
+                    test.Info("Verified HTTP 400 and the ShippingAddress validation field in the genuine checkout response");
+                }
+
+                Assert.AreEqual(data.ExpectedMessage, actual);
+                Assert.AreEqual(GlobalConstants.checkoutPageUrl, ManageDriver.driver.Url);
+                test.Info($"Verified the exact displayed validation message: {actual}");
+                cart!.Open();
+                Assert.AreEqual(1, cart.GetQuantity());
+                Assert.AreEqual(product.Price, cart.GetTotal());
+                var orders = new OrdersPage();
+                orders.Open();
+                Assert.AreEqual(0, orders.GetCount(), "Invalid checkout must not create an order");
+                test.Info("Verified that no order was created and the valid cart was preserved");
             }, useCart: true);
         }
     }
