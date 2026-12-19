@@ -6,7 +6,7 @@ using EduShopTest.POM;
 
 namespace EduShopTest.TestMethods
 {
-    // Verifies wishlist persistence, checkout validation and customer orders
+    // Verifies wishlist, checkout validation, customer orders and product reviews
     [TestClass]
     public class CustomerJourneyTestMethod
     {
@@ -96,6 +96,34 @@ namespace EduShopTest.TestMethods
                 Assert.AreEqual(0, orders.GetCount(), "Invalid checkout must not create an order");
                 test.Info("Verified that no order was created and the valid cart was preserved");
             }, useCart: true);
+        }
+
+        [TestMethod]
+        public void TestProductReviews_SEL10()
+        {
+            var test = ReportManager.Extent.CreateTest("SEL-10 – Product Review Validation");
+            ShoppingAssistantMethods.Run(test, (product, customer, _) =>
+            {
+                var details = new ProductDetailsPage(ManageDriver.driver);
+                details.OpenReviews(product.Id);
+                Assert.AreEqual(0, details.ReviewCount(), "This case's new product must have no historical reviews");
+                string comment = $"Rahaf review {Guid.NewGuid():N}";
+                details.SubmitReview(comment, "4");
+                details.WaitForReview(comment);
+                Assert.AreEqual(4, details.GetRating(comment));
+                details.OpenReviews(product.Id);
+                details.WaitForReview(comment);
+                Assert.AreEqual(1, details.ReviewCount());
+                Assert.AreEqual(4, details.GetRating(comment));
+                test.Info("Verified the valid review text and rating persisted after reload");
+                details.SubmitReview("", "4");
+                Assert.IsTrue(details.IsReviewInvalid(), "The subsequent empty comment must invalidate the review form");
+                details.OpenReviews(product.Id);
+                details.WaitForReview(comment);
+                Assert.AreEqual(1, details.ReviewCount(), "The rejected review must not add another record");
+                Assert.AreEqual(4, details.GetRating(comment));
+                test.Info("Submitted the invalid review after the valid review and verified the persisted list was unchanged");
+            });
         }
     }
 }
