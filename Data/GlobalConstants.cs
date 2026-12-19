@@ -62,5 +62,7 @@ namespace EduShopTest.Data
         public const string InitialOrderStatus = "Pending";
 
         public const string CheckoutSheet = "Checkout";
+
+        public static string ReviewApi(int id) => $"/api/review/product/{id}";
     }
 }

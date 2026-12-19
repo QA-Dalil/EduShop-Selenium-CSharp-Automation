@@ -5,12 +5,57 @@ using System.Globalization;
 
 namespace EduShopTest.POM
 {
-    // Models product quantity, cart feedback and wishlist actions
+    // Models product quantity, wishlist actions and customer reviews
     internal class ProductDetailsPage
     {
         private readonly IWebDriver driver;
         private readonly By quantity = By.CssSelector("app-product-detail input[type='number']");
         private readonly By add = By.CssSelector("app-product-detail .col-md-7 button.btn-primary.px-4");
+        private readonly By wishlist = By.CssSelector("app-product-detail .col-md-7 button.btn-outline-danger");
+        private readonly By success = By.CssSelector("app-product-detail .alert-success");
+        private readonly By reviewText = By.CssSelector("app-product-detail textarea[formcontrolname='comment']");
+        private readonly By reviewRating = By.CssSelector("app-product-detail select[formcontrolname='rating']");
+        private readonly By reviewForm = By.CssSelector("app-product-detail form");
+        private readonly By reviewSubmit = By.CssSelector("app-product-detail form button[type='submit']");
+        private readonly By reviews = By.CssSelector("app-product-detail .card.mb-2.p-3");
+        private readonly By filledStars = By.CssSelector(".bi-star-fill");
+
+        private By Review(string text) => By.XPath($"//app-product-detail//div[contains(@class,'card')][p[normalize-space()='{text}']]");
+
+        // Wait for the response and rendered review count before making assertions
+        public void OpenReviews(int productId)
+        {
+            using var observer = new UiResponseObserver(driver, GlobalConstants.ReviewApi(productId));
+            Open(productId);
+            var response = observer.WaitForResponse(GlobalConstants.ReviewApi(productId), "GET");
+            Assert.AreEqual(200, response.Status, "The product reviews must load successfully");
+            using var json = System.Text.Json.JsonDocument.Parse(response.Body);
+            int count = json.RootElement.GetArrayLength();
+            CommonMethods.CreateFluentWait(driver).Until(d => d.FindElements(reviews).Count == count);
+        }
+
+        public void AddToWishlist()
+        {
+            CommonMethods.ClickOnce(wishlist);
+            CommonMethods.CreateFluentWait(driver).Until(d => d.FindElements(success).Any(e => e.Text.Trim() == "Added to wishlist!"));
+        }
+
+        public void SubmitReview(string text, string rating)
+        {
+            var input = CommonMethods.WaitForInteractableElement(reviewText);
+            input.Clear();
+            input.SendKeys(text);
+            new OpenQA.Selenium.Support.UI.SelectElement(CommonMethods.WaitForInteractableElement(reviewRating)).SelectByValue(rating);
+            CommonMethods.ClickOnce(reviewSubmit);
+        }
+
+        public bool IsReviewInvalid() => CommonMethods.WaitAndFindElement(reviewForm).GetDomAttribute("class")?.Split(' ').Contains("ng-invalid") == true;
+
+        public int ReviewCount() => driver.FindElements(reviews).Count;
+
+        public void WaitForReview(string text) => CommonMethods.WaitForVisibleElement(Review(text));
+
+        public int GetRating(string text) => CommonMethods.WaitForVisibleElement(Review(text)).FindElements(filledStars).Count;
 
         public ProductDetailsPage(IWebDriver driver)
         {
@@ -65,14 +110,6 @@ namespace EduShopTest.POM
                     e => e.Displayed && e.Text.Trim() == "Added to cart!"
                 )
             );
-        }
-
-        private readonly By wishlist = By.CssSelector("app-product-detail .col-md-7 button.btn-outline-danger");
-        private readonly By success = By.CssSelector("app-product-detail .alert-success");
-        public void AddToWishlist()
-        {
-            CommonMethods.ClickOnce(wishlist);
-            CommonMethods.CreateFluentWait(driver).Until(d => d.FindElements(success).Any(e => e.Text.Trim() == "Added to wishlist!"));
         }
     }
 }
