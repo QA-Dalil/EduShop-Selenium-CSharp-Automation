@@ -1,4 +1,4 @@
-**Verified results:** SEL-01 through SEL-10: **20 cases, 18 passed, 2 failed** (BUG-01 and BUG-02). SEL-10 passed alone and in regression. ExtentReports groups the run into ten scenarios: nine passed and SEL-06 failed.
+**Verified results:** SEL-01 through SEL-11: **21 cases, 17 passed, 4 failed**. SEL-11 passed alone and in the full run; a subsequent handoff check hit a registration-field timeout. Failures include two existing cart defects and two authentication-field timeouts.
 
 <div align="center">
 
@@ -35,14 +35,15 @@ Selenium C# automation for [EduShop](https://github.com/BayanAlhassoun/E-Commerc
 | SEL-08 | Checkout confirmation and My Orders total, status and contents | 1 |
 | SEL-09 | Checkout field validation from Excel | 2 |
 | SEL-10 | Valid review persistence and empty-comment rejection | 1 |
+| SEL-11 | Admin-created product discovery from a customer session | 1 |
 
 Four scenarios use `DynamicData`: 14 Excel rows have descriptive names and source-row logs. Shopping cases create their own customers and products, then clean up their cart or wishlist items and products. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
 
 ## Application defects
 
-SEL-06 retains four passing cases and two legitimate failures. Assertions remain unchanged.
+SEL-06 retains the two confirmed application defects. This run also recorded two authentication-field timeouts; assertions remain unchanged.
 
-During SEL-08 verification, an [earlier run](TestReport/Results/SEL-01-08-initial.trx) hit a SEL-06 cleanup timeout. Its [isolated recheck](TestReport/Results/SEL-06-TC1-recheck.trx) and subsequent regression did not reproduce it.
+The [full run](TestReport/Results/SEL-01-11.trx) recorded two SEL-06 login-field timeouts. A [handoff check](TestReport/Results/SEL-11-handoff-check.trx) passed both affected SEL-06 cases but timed out in SEL-11 registration. [Standalone SEL-11](TestReport/Results/SEL-11.trx) passed. Authentication readiness remains an intermittent limitation; no logic or assertions were changed.
 
 | Bug | Expected | Observed |
 | --- | --- | --- |
@@ -51,7 +52,7 @@ During SEL-08 verification, an [earlier run](TestReport/Results/SEL-01-08-initia
 
 | Above-stock update | Incorrect quantity-11 total |
 | --- | --- |
-| ![Above-stock quantity accepted](TestReport/ScreenShots/5f15c384-c925-48c5-8061-0fc32cedca11_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/4f07aeb4-5078-45cb-8f43-e0af3088a199_image.png) |
+| ![Above-stock quantity accepted](TestReport/ScreenShots/1f91e6e1-57d6-4bcd-8372-dfa0ef3e5c08_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/62b7af16-e477-4652-bdd1-48e33bd71d11_image.png) |
 
 Details and evidence links are in [Bug_List.xlsx](Bug_List.xlsx).
 
@@ -65,7 +66,7 @@ Details and evidence links are in [Bug_List.xlsx](Bug_List.xlsx).
 dotnet test EduShopTest.slnx
 ```
 
-Credentials stay outside Git. Login cases generate unique emails from Excel templates; no existing customer is required. The command returns a nonzero exit code while the two application defects remain open.
+Credentials stay outside Git. Login cases generate unique emails from Excel templates; no existing customer is required. The command returns a nonzero exit code for failures, including the open application defects and intermittent readiness timeouts.
 
 ## Project structure
 
@@ -74,7 +75,7 @@ Data/              Models and configuration
 POM/               Page locators and interactions
 AssistantMethods/  Excel readers and reusable workflows
 Helpers/           Browser, waits, database and reporting
-TestMethods/       SEL-01 through SEL-10
+TestMethods/       SEL-01 through SEL-11
 TestData/          Excel inputs
 TestReport/        HTML, failure images and TRX evidence
 ```

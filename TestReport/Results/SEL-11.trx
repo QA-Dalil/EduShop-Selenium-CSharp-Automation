@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d0fad9ce-2799-4cbf-9d63-23f493fe0220" name="user@DESKTOP-O95S6B8 2026-12-20 01:49:50" runUser="DESKTOP-O95S6B8\user" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-20T01:49:50.2784108+03:00" queuing="2026-12-20T01:49:50.2784111+03:00" start="2026-12-20T01:48:30.4556773+03:00" finish="2026-12-20T01:49:50.2897266+03:00" />
+  <TestSettings name="default" id="fbae1635-33eb-49ea-88b0-7142bc3c966b">
+    <Deployment runDeploymentRoot="user_DESKTOP-O95S6B8_2026-12-20_01_49_50" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5619ac1b-086e-4241-a53f-82a5192dbb28" testId="1c9c63f6-99a1-8a79-8235-3e696c459979" testName="TestAdminCreatesDiscoverableProduct_SEL11" computerName="DESKTOP-O95S6B8" duration="00:00:45.0661969" startTime="2026-12-20T01:48:47.3304736+03:00" endTime="2026-12-20T01:49:50.0920097+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5619ac1b-086e-4241-a53f-82a5192dbb28" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestAdminCreatesDiscoverableProduct_SEL11" storage="c:\users\user\appdata\local\temp\edushop-sel11-commits-c7ad2ec8821645a78d7375431fb1750c\publish\bin\debug\net10.0\edushoptest.dll" id="1c9c63f6-99a1-8a79-8235-3e696c459979">
+      <Execution id="5619ac1b-086e-4241-a53f-82a5192dbb28" />
+      <TestMethod codeBase="C:\Users\user\AppData\Local\Temp\edushop-sel11-commits-c7ad2ec8821645a78d7375431fb1750c\publish\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.AdminTestMethod" name="TestAdminCreatesDiscoverableProduct_SEL11" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1c9c63f6-99a1-8a79-8235-3e696c459979" executionId="5619ac1b-086e-4241-a53f-82a5192dbb28" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>
