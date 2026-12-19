@@ -1,4 +1,4 @@
-**Verified results:** SEL-01 through SEL-09: **19 cases, 17 passed, 2 failed** (BUG-01 and BUG-02). Both SEL-09 cases passed on their own and in regression. ExtentReports groups the run into nine scenarios: eight passed and SEL-06 failed.
+**Verified results:** SEL-01 through SEL-10: **20 cases, 18 passed, 2 failed** (BUG-01 and BUG-02). SEL-10 passed alone and in regression. ExtentReports groups the run into ten scenarios: nine passed and SEL-06 failed.
 
 <div align="center">
 
@@ -34,6 +34,7 @@ Selenium C# automation for [EduShop](https://github.com/BayanAlhassoun/E-Commerc
 | SEL-07 | Wishlist persistence and owned-item cleanup | 1 |
 | SEL-08 | Checkout confirmation and My Orders total, status and contents | 1 |
 | SEL-09 | Checkout field validation from Excel | 2 |
+| SEL-10 | Valid review persistence and empty-comment rejection | 1 |
 
 Four scenarios use `DynamicData`: 14 Excel rows have descriptive names and source-row logs. Shopping cases create their own customers and products, then clean up their cart or wishlist items and products. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
 
@@ -50,7 +51,7 @@ During SEL-08 verification, an [earlier run](TestReport/Results/SEL-01-08-initia
 
 | Above-stock update | Incorrect quantity-11 total |
 | --- | --- |
-| ![Above-stock quantity accepted](TestReport/ScreenShots/15d628c2-ed52-40b0-8106-b70a7242df84_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/afab7474-9394-4894-92c7-4fcf17409b22_image.png) |
+| ![Above-stock quantity accepted](TestReport/ScreenShots/5f15c384-c925-48c5-8061-0fc32cedca11_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/4f07aeb4-5078-45cb-8f43-e0af3088a199_image.png) |
 
 Details and evidence links are in [Bug_List.xlsx](Bug_List.xlsx).
 
@@ -73,7 +74,7 @@ Data/              Models and configuration
 POM/               Page locators and interactions
 AssistantMethods/  Excel readers and reusable workflows
 Helpers/           Browser, waits, database and reporting
-TestMethods/       SEL-01 through SEL-09
+TestMethods/       SEL-01 through SEL-10
 TestData/          Excel inputs
 TestReport/        HTML, failure images and TRX evidence
 ```
