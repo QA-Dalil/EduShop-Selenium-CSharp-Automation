@@ -10,6 +10,7 @@ namespace EduShopTest.POM
         private readonly By heading = By.CssSelector("app-admin-dashboard main h3");
         private readonly By stats = By.CssSelector("app-admin-dashboard .stat-card");
         private readonly By products = By.XPath("//app-admin-dashboard//nav//button[normalize-space()='Products']");
+        private readonly By orders = By.XPath("//app-admin-dashboard//nav//button[normalize-space()='Orders']");
 
         public void Open()
         {
@@ -24,5 +25,7 @@ namespace EduShopTest.POM
         }
 
         public void OpenProducts() => CommonMethods.ClickWhenReady(products);
+
+        public void OpenOrders() => CommonMethods.ClickWhenReady(orders);
     }
 }
