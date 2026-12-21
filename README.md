@@ -1,8 +1,4 @@
-**Verified results:** SEL-01 through SEL-11: **21 cases, 17 passed, 4 failed**. SEL-11 passed alone and in the full run; a subsequent handoff check hit a registration-field timeout. Failures include two existing cart defects and two authentication-field timeouts.
-
-SEL-12 passed in a separate run: the admin changed the new order to `Processing`, and the customer saw its updated status, total and contents. [SEL-12 report](TestReport/SEL-12/index.html) · [TRX result](TestReport/Results/SEL-12.trx). The full-run results above remain from SEL-01 through SEL-11.
-
-SEL-13 passed separately: a registered customer was redirected from `/admin` to home, the admin dashboard stayed hidden, and the customer session remained active. [SEL-13 report](TestReport/SEL-13/index.html) · [TRX result](TestReport/Results/SEL-13.trx).
+**Verified results:** 23 cases — **21 passed, 2 failed** (BUG-01 and BUG-02). Verified in two full runs with different orders. ExtentReports groups them into 13 scenarios: 12 passed and SEL-06 failed.
 
 <div align="center">
 
@@ -35,21 +31,16 @@ Selenium C# automation for [EduShop](https://github.com/BayanAlhassoun/E-Commerc
 | SEL-01–02 | Login validation, unique registration and separate login | 4 |
 | SEL-03–04 | Search, no results and database-backed category checks | 4 |
 | SEL-05–06 | Cart counts, prices, totals and quantity validation | 7 |
-| SEL-07 | Wishlist persistence and owned-item cleanup | 1 |
-| SEL-08 | Checkout confirmation and My Orders total, status and contents | 1 |
-| SEL-09 | Checkout field validation from Excel | 2 |
-| SEL-10 | Valid review persistence and empty-comment rejection | 1 |
-| SEL-11 | Admin-created product discovery from a customer session | 1 |
-| SEL-12 | Admin status update verified in the customer’s order | 1 |
-| SEL-13 | Customer redirected from admin while retaining the session | 1 |
+| SEL-07 | Wishlist persistence and removal | 1 |
+| SEL-08–09 | Checkout, My Orders and address validation | 3 |
+| SEL-10 | Valid review followed by invalid review | 1 |
+| SEL-11–13 | Admin product/status changes and customer access control | 3 |
 
-Four scenarios use `DynamicData`: 14 Excel rows have descriptive names and source-row logs. Shopping cases create their own customers and products, then clean up their cart or wishlist items and products. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
+Four scenarios use `DynamicData`: 14 Excel rows have descriptive names and source-row logs. Cart and new shopping cases create their own data and clean up their products. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
 
 ## Application defects
 
-SEL-06 retains the two confirmed application defects. This run also recorded two authentication-field timeouts; assertions remain unchanged.
-
-The [full run](TestReport/Results/SEL-01-11.trx) recorded two SEL-06 login-field timeouts. A [handoff check](TestReport/Results/SEL-11-handoff-check.trx) passed both affected SEL-06 cases but timed out in SEL-11 registration. [Standalone SEL-11](TestReport/Results/SEL-11.trx) passed. Authentication readiness remains an intermittent limitation; no logic or assertions were changed.
+SEL-06 retains four passing cases and two legitimate failures. Assertions remain unchanged.
 
 | Bug | Expected | Observed |
 | --- | --- | --- |
@@ -58,7 +49,7 @@ The [full run](TestReport/Results/SEL-01-11.trx) recorded two SEL-06 login-field
 
 | Above-stock update | Incorrect quantity-11 total |
 | --- | --- |
-| ![Above-stock quantity accepted](TestReport/ScreenShots/1f91e6e1-57d6-4bcd-8372-dfa0ef3e5c08_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/62b7af16-e477-4652-bdd1-48e33bd71d11_image.png) |
+| ![Above-stock quantity accepted](TestReport/ScreenShots/984e64ee-2c6c-4253-b7d0-129284f06bb1_image.png) | ![Incorrect quantity-11 total](TestReport/ScreenShots/248dda03-48e1-453e-92e3-8e36a0f1283c_image.png) |
 
 Details and evidence links are in [Bug_List.xlsx](Bug_List.xlsx).
 
@@ -72,7 +63,7 @@ Details and evidence links are in [Bug_List.xlsx](Bug_List.xlsx).
 dotnet test EduShopTest.slnx
 ```
 
-Credentials stay outside Git. Login cases generate unique emails from Excel templates; no existing customer is required. The command returns a nonzero exit code for failures, including the open application defects and intermittent readiness timeouts.
+Credentials stay outside Git. Login cases generate unique emails from Excel templates; no existing customer is required. The command returns a nonzero exit code while the two application defects remain open.
 
 ## Project structure
 
@@ -86,6 +77,6 @@ TestData/          Excel inputs
 TestReport/        HTML, failure images and TRX evidence
 ```
 
-Open [the HTML report](TestReport/index.html) with its `ScreenShots` folder beside it. No server is required; CDN styling and charts need internet. Regression and standalone results are saved under [execution evidence](TestReport/Results/).
+Open [the HTML report](TestReport/index.html) with its `ScreenShots` folder beside it. No server is required; CDN styling and charts need internet. Both full runs are saved under [execution evidence](TestReport/Results/).
 
 Related work: [Manual & API](https://github.com/QA-Dalil/EduShop-QA-Testing) · [Java](https://github.com/QA-Dalil/EduShop-Selenium-Java-Automation) · [JMeter](https://github.com/QA-Dalil/EduShop-JMeter-Performance-Testing)
