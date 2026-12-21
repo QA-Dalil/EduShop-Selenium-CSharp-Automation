@@ -1,5 +1,7 @@
 **Verified results:** SEL-01 through SEL-11: **21 cases, 17 passed, 4 failed**. SEL-11 passed alone and in the full run; a subsequent handoff check hit a registration-field timeout. Failures include two existing cart defects and two authentication-field timeouts.
 
+SEL-12 passed in a separate run: the admin changed the new order to `Processing`, and the customer saw its updated status, total and contents. [SEL-12 report](TestReport/SEL-12/index.html) · [TRX result](TestReport/Results/SEL-12.trx). The full-run results above remain from SEL-01 through SEL-11.
+
 <div align="center">
 
 # EduShop Selenium C# Automation
@@ -36,6 +38,7 @@ Selenium C# automation for [EduShop](https://github.com/BayanAlhassoun/E-Commerc
 | SEL-09 | Checkout field validation from Excel | 2 |
 | SEL-10 | Valid review persistence and empty-comment rejection | 1 |
 | SEL-11 | Admin-created product discovery from a customer session | 1 |
+| SEL-12 | Admin status update verified in the customer’s order | 1 |
 
 Four scenarios use `DynamicData`: 14 Excel rows have descriptive names and source-row logs. Shopping cases create their own customers and products, then clean up their cart or wishlist items and products. Shared Fluent Wait and browser-response observation support UI readiness without fixed sleeps.
 
@@ -75,7 +78,7 @@ Data/              Models and configuration
 POM/               Page locators and interactions
 AssistantMethods/  Excel readers and reusable workflows
 Helpers/           Browser, waits, database and reporting
-TestMethods/       SEL-01 through SEL-11
+TestMethods/       SEL-01 through SEL-12
 TestData/          Excel inputs
 TestReport/        HTML, failure images and TRX evidence
 ```
