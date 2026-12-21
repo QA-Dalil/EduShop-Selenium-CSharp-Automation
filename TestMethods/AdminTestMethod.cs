@@ -1,10 +1,11 @@
 using EduShopTest.AssistantMethods;
+using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
 
 namespace EduShopTest.TestMethods
 {
-    // Verifies that a customer can find the product created by admin
+    // Verifies admin changes from both admin and customer sessions
     [TestClass]
     public class AdminTestMethod
     {
@@ -24,6 +25,25 @@ namespace EduShopTest.TestMethods
                 Assert.AreEqual(product.Price, page.GetUndiscountedPrice(product.Id));
                 test.Info("The customer found the product created by admin with its exact ID, name, category and price");
             });
+        }
+
+        [TestMethod]
+        public void TestAdminUpdatesCustomerOrder_SEL12()
+        {
+            var test = ReportManager.Extent.CreateTest("SEL-12 – Admin Order Status Visible to Customer");
+            ShoppingAssistantMethods.Run(test, (product, customer, cart) =>
+            {
+                var order = CheckoutAssistantMethods.PlaceOrder(test, product, cart!);
+                CheckoutAssistantMethods.VerifyOrder(order, GlobalConstants.InitialOrderStatus);
+                CustomerAssistantMethods.LoginAdmin(test);
+                var orders = new AdminOrdersPage();
+                orders.Open();
+                orders.SetStatus(order.Id, GlobalConstants.UpdatedOrderStatus);
+                test.Info($"Changed this customer's order #{order.Id} to {GlobalConstants.UpdatedOrderStatus}");
+                CustomerAssistantMethods.Login(customer, test);
+                CheckoutAssistantMethods.VerifyOrder(order, GlobalConstants.UpdatedOrderStatus);
+                test.Info("Verified the same customer's order total, contents and updated status");
+            }, useCart: true);
         }
     }
 }
