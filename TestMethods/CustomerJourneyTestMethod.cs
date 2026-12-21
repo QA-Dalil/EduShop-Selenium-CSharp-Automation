@@ -1,8 +1,8 @@
-using System.Text.Json;
-using EduShopTest.Data;
 using EduShopTest.AssistantMethods;
+using EduShopTest.Data;
 using EduShopTest.Helpers;
 using EduShopTest.POM;
+using System.Text.Json;
 
 namespace EduShopTest.TestMethods
 {
@@ -43,7 +43,9 @@ namespace EduShopTest.TestMethods
         }
 
         public static IEnumerable<object[]> CheckoutCases => CommonMethods.GetExcelCases(GlobalConstants.CheckoutSheet, 5);
+
         public static string CaseDisplayName(System.Reflection.MethodInfo method, object[] data) => CommonMethods.ExcelCaseDisplayName(method, data);
+
         [TestMethod]
         [DynamicData(nameof(CheckoutCases), DynamicDataDisplayName = nameof(CaseDisplayName))]
         public void TestCheckoutValidation_SEL09(int row, string caseName)
