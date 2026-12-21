@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ed18039b-2268-437c-a536-c6d9ba317477" name="user@DESKTOP-O95S6B8 2026-12-16 20:32:14" runUser="DESKTOP-O95S6B8\user" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-16T20:32:14.9016953+03:00" queuing="2026-12-16T20:32:14.9016955+03:00" start="2026-12-16T20:31:28.4621947+03:00" finish="2026-12-16T20:32:14.9108452+03:00" />
+  <TestSettings name="default" id="6e8f2d3c-3ed5-428f-8613-0c6145353e59">
+    <Deployment runDeploymentRoot="user_DESKTOP-O95S6B8_2026-12-16_20_32_14" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ab9bbb5e-d1cf-43a2-9634-d59cce62ac17" testId="1b114cde-5a66-80ff-bdf3-22f9865a24b6" testName="TestCheckoutValidation_SEL09 - TC1 - Checkout with Missing Address" computerName="DESKTOP-O95S6B8" duration="00:00:36.0970574" startTime="2026-12-16T20:31:30.6907112+03:00" endTime="2026-12-16T20:32:14.7305471+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab9bbb5e-d1cf-43a2-9634-d59cce62ac17" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestCheckoutValidation_SEL09 - TC1 - Checkout with Missing Address" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1b114cde-5a66-80ff-bdf3-22f9865a24b6">
+      <Execution id="ab9bbb5e-d1cf-43a2-9634-d59cce62ac17" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestCheckoutValidation_SEL09" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1b114cde-5a66-80ff-bdf3-22f9865a24b6" executionId="ab9bbb5e-d1cf-43a2-9634-d59cce62ac17" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="cd643208-c4a6-4a36-b531-d626b7199d63" name="user@DESKTOP-O95S6B8 2026-12-16 20:36:11" runUser="DESKTOP-O95S6B8\user" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-16T20:36:11.1607230+03:00" queuing="2026-12-16T20:36:11.1607233+03:00" start="2026-12-16T20:35:22.7009148+03:00" finish="2026-12-16T20:36:11.1701697+03:00" />
+  <TestSettings name="default" id="438dff12-97fc-4190-955c-0b7b039ab91b">
+    <Deployment runDeploymentRoot="user_DESKTOP-O95S6B8_2026-12-16_20_36_11" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="b9f77fc9-524d-424f-8f0a-229ab1b78e11" testId="1bbeb501-3111-8be9-9e93-e320b7d7f581" testName="TestDataDrivenCartQuantityValidation_SEL06 - TC3 - Reject Zero Quantity" computerName="DESKTOP-O95S6B8" duration="00:00:37.0632932" startTime="2026-12-16T20:35:25.0868612+03:00" endTime="2026-12-16T20:36:10.9405235+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b9f77fc9-524d-424f-8f0a-229ab1b78e11" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestDataDrivenCartQuantityValidation_SEL06 - TC3 - Reject Zero Quantity" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1bbeb501-3111-8be9-9e93-e320b7d7f581">
+      <Execution id="b9f77fc9-524d-424f-8f0a-229ab1b78e11" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CartTestMethod" name="TestDataDrivenCartQuantityValidation_SEL06" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1bbeb501-3111-8be9-9e93-e320b7d7f581" executionId="b9f77fc9-524d-424f-8f0a-229ab1b78e11" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

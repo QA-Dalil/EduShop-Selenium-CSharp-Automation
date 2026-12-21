@@ -1,0 +1,193 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="915a72b7-92ff-466a-8e91-08fb2a0ea5c0" name="user@DESKTOP-O95S6B8 2026-12-16 21:35:19" runUser="DESKTOP-O95S6B8\user" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-16T21:35:19.5472955+03:00" queuing="2026-12-16T21:35:19.5472957+03:00" start="2026-12-16T21:34:50.3602616+03:00" finish="2026-12-16T21:39:55.8967170+03:00" />
+  <TestSettings name="default" id="97654dd5-b416-46bf-8920-0d763dd794f0">
+    <Deployment runDeploymentRoot="user_DESKTOP-O95S6B8_2026-12-16_21_35_19" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="48bc9f0c-df46-4b93-b61c-8ca91fe304db" testId="1096c291-f76c-8596-8335-038690b73985" testName="TestAdminUpdatesCustomerOrder_SEL12" computerName="DESKTOP-O95S6B8" duration="00:00:36.5106861" startTime="2026-12-16T21:35:19.5165501+03:00" endTime="2026-12-16T21:35:56.0311431+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="48bc9f0c-df46-4b93-b61c-8ca91fe304db" />
+    <UnitTestResult executionId="4123a4d3-6abf-44f3-9e54-4860b06a272f" testId="1fb97ce2-e794-8e77-98f3-e0436fe9132c" testName="TestShoppingCartVerification_SEL05" computerName="DESKTOP-O95S6B8" duration="00:00:14.7657705" startTime="2026-12-16T21:35:56.0324850+03:00" endTime="2026-12-16T21:36:10.7985012+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4123a4d3-6abf-44f3-9e54-4860b06a272f" />
+    <UnitTestResult executionId="49a1cf2d-5e45-4958-b31e-b58bfbba4f72" testId="161889a0-968c-82a2-b57b-7322797ac72d" testName="TestCustomerCannotAccessAdmin_SEL13" computerName="DESKTOP-O95S6B8" duration="00:00:01.5709640" startTime="2026-12-16T21:39:33.0239918+03:00" endTime="2026-12-16T21:39:34.5951426+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49a1cf2d-5e45-4958-b31e-b58bfbba4f72" />
+    <UnitTestResult executionId="a195533e-f967-4a07-be81-c92f8792de77" testId="19f35312-a585-800b-900b-e8192d3cab76" testName="TestWishlist_SEL07" computerName="DESKTOP-O95S6B8" duration="00:00:12.1554067" startTime="2026-12-16T21:38:02.8921735+03:00" endTime="2026-12-16T21:38:15.0478039+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a195533e-f967-4a07-be81-c92f8792de77" />
+    <UnitTestResult executionId="118a967c-f0b8-4d4f-a86c-df7b5e6e2101" testId="1adb86ae-402f-89a2-ba64-a2d21b456953" testName="TestProductCategoryVerification_SEL04" computerName="DESKTOP-O95S6B8" duration="00:00:01.5877156" startTime="2026-12-16T21:39:37.0383014+03:00" endTime="2026-12-16T21:39:38.6261199+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="118a967c-f0b8-4d4f-a86c-df7b5e6e2101" />
+    <UnitTestResult executionId="fdd9cb80-fb88-4e30-bcfd-44368f0721c0" testId="1be315b2-6db6-84cf-b88c-0fe32e1bc242" testName="TestDataDrivenCartQuantityValidation_SEL06 - TC5 - Reject Quantity Above Stock" computerName="DESKTOP-O95S6B8" duration="00:00:17.8420576" startTime="2026-12-16T21:37:17.2990408+03:00" endTime="2026-12-16T21:37:35.1412188+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fdd9cb80-fb88-4e30-bcfd-44368f0721c0">
+      <Output>
+        <ErrorInfo>
+          <Message>Assertion failed. Expected condition to be true.&#xD;
+BUG-01: Quantity 21 exceeds stock 20 and must be rejected; actual HTTP 200, persisted quantity 21&#xD;
+&#xD;
+actual: false&#xD;
+&#xD;
+Assert.IsTrue(IsQuantityRejection(response))</Message>
+          <StackTrace>   at EduShopTest.TestMethods.CartTestMethod.VerifyInvalidQuantity(ExtentTest node, CartPage cart, Int32 productId, String name, Decimal price, Int32 stock, Int32 requested) in D:\repos\EduShopTest\TestMethods\CartTestMethod.cs:line 150&#xD;
+   at EduShopTest.TestMethods.CartTestMethod.&lt;&gt;c__DisplayClass4_0.&lt;TestDataDrivenCartQuantityValidation_SEL06&gt;b__0(TestAdminProduct owned, TestUser customer, CartPage ownedCart) in D:\repos\EduShopTest\TestMethods\CartTestMethod.cs:line 71&#xD;
+   at EduShopTest.AssistantMethods.ShoppingAssistantMethods.Run(ExtentTest test, Action`3 execute, Boolean useCart, Action cleanup) in D:\repos\EduShopTest\AssistantMethods\ShoppingAssistantMethods.cs:line 40&#xD;
+   at EduShopTest.TestMethods.CartTestMethod.TestDataDrivenCartQuantityValidation_SEL06(Int32 row, String caseName) in D:\repos\EduShopTest\TestMethods\CartTestMethod.cs:line 34&#xD;
+   at InvokeStub_CartTestMethod.TestDataDrivenCartQuantityValidation_SEL06(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2752bcda-4846-4ffe-917b-ba4400c34305" testId="1e732d06-50fd-85c4-be3c-bbea6fe6b795" testName="TestDataDrivenLogin_SEL01 - TC1 - Valid Login" computerName="DESKTOP-O95S6B8" duration="00:00:02.6090263" startTime="2026-12-16T21:39:38.6261738+03:00" endTime="2026-12-16T21:39:41.2353475+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2752bcda-4846-4ffe-917b-ba4400c34305" />
+    <UnitTestResult executionId="701c0256-228b-4b1a-a346-2b00e2dc20bb" testId="1ea67dad-cc47-83d9-b06f-e49623a73fd2" testName="TestDataDrivenCartQuantityValidation_SEL06 - TC4 - Reject Negative Quantity" computerName="DESKTOP-O95S6B8" duration="00:00:15.7496012" startTime="2026-12-16T21:37:01.5487718+03:00" endTime="2026-12-16T21:37:17.2985889+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="701c0256-228b-4b1a-a346-2b00e2dc20bb" />
+    <UnitTestResult executionId="37df367c-569f-4a6c-b209-6b4c32b0704c" testId="13a20f8a-733c-8ee5-9e2b-cd1d015e5b25" testName="TestCheckoutAndMyOrders_SEL08" computerName="DESKTOP-O95S6B8" duration="00:00:29.8854832" startTime="2026-12-16T21:38:15.0484060+03:00" endTime="2026-12-16T21:38:44.9339993+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="37df367c-569f-4a6c-b209-6b4c32b0704c" />
+    <UnitTestResult executionId="b35177d3-6941-4167-983c-9d870a3567ee" testId="1debfd6f-5dc5-87d3-a30c-134f25c6722b" testName="TestDataDrivenProductSearch_SEL03 - TC1 - Search by Product Name" computerName="DESKTOP-O95S6B8" duration="00:00:01.1181034" startTime="2026-12-16T21:39:34.5955814+03:00" endTime="2026-12-16T21:39:35.7138851+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b35177d3-6941-4167-983c-9d870a3567ee" />
+    <UnitTestResult executionId="d5f82d16-aa11-4f7c-bf45-1f8d0575e6e1" testId="14d87290-5839-8b6e-9c82-b1ea917e982d" testName="TestDataDrivenProductSearch_SEL03 - TC2 - Search by Product Description" computerName="DESKTOP-O95S6B8" duration="00:00:00.6559246" startTime="2026-12-16T21:39:35.7140077+03:00" endTime="2026-12-16T21:39:36.3700293+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d5f82d16-aa11-4f7c-bf45-1f8d0575e6e1" />
+    <UnitTestResult executionId="e3143dd6-937e-47ed-a02f-93704f8e0642" testId="1d753fe6-4129-89bd-b6fb-a93106198243" testName="TestCustomerRegistrationAndLogin_SEL02" computerName="DESKTOP-O95S6B8" duration="00:00:03.1635622" startTime="2026-12-16T21:39:44.6675394+03:00" endTime="2026-12-16T21:39:55.7422671+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e3143dd6-937e-47ed-a02f-93704f8e0642" />
+    <UnitTestResult executionId="4844a8f6-2b5a-4510-a8ea-e597045f9f74" testId="13a44cfc-596d-8b0c-9b2b-c6ea859bd6b0" testName="TestProductReviews_SEL10" computerName="DESKTOP-O95S6B8" duration="00:00:09.5573652" startTime="2026-12-16T21:39:23.4657426+03:00" endTime="2026-12-16T21:39:33.0233482+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4844a8f6-2b5a-4510-a8ea-e597045f9f74" />
+    <UnitTestResult executionId="d854b85e-1bc0-4787-9155-af9212f8cae6" testId="10810344-1a6b-8715-beb4-a3a2463df5e9" testName="TestDataDrivenCartQuantityValidation_SEL06 - TC6 - Verify Subtotal Above Ten Units" computerName="DESKTOP-O95S6B8" duration="00:00:27.7497626" startTime="2026-12-16T21:37:35.1416813+03:00" endTime="2026-12-16T21:38:02.8915712+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d854b85e-1bc0-4787-9155-af9212f8cae6">
+      <Output>
+        <ErrorInfo>
+          <Message>Assertion failed. Expected values to be equal.&#xD;
+BUG-02: Expected subtotal 439.89, actual 399.90&#xD;
+&#xD;
+expected: 439.89&#xD;
+actual:   399.90&#xD;
+&#xD;
+Assert.AreEqual(expectedSubtotal, subtotal)</Message>
+          <StackTrace>   at EduShopTest.TestMethods.CartTestMethod.VerifyCart(ExtentTest test, CartPage cart, String name, Decimal price, Int32 quantity) in D:\repos\EduShopTest\TestMethods\CartTestMethod.cs:line 106&#xD;
+   at EduShopTest.TestMethods.CartTestMethod.&lt;&gt;c__DisplayClass4_0.&lt;TestDataDrivenCartQuantityValidation_SEL06&gt;b__0(TestAdminProduct owned, TestUser customer, CartPage ownedCart) in D:\repos\EduShopTest\TestMethods\CartTestMethod.cs:line 63&#xD;
+   at EduShopTest.AssistantMethods.ShoppingAssistantMethods.Run(ExtentTest test, Action`3 execute, Boolean useCart, Action cleanup) in D:\repos\EduShopTest\AssistantMethods\ShoppingAssistantMethods.cs:line 40&#xD;
+   at EduShopTest.TestMethods.CartTestMethod.TestDataDrivenCartQuantityValidation_SEL06(Int32 row, String caseName) in D:\repos\EduShopTest\TestMethods\CartTestMethod.cs:line 34&#xD;
+   at InvokeStub_CartTestMethod.TestDataDrivenCartQuantityValidation_SEL06(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0a53a332-d46c-4cd5-8887-8706c9529db9" testId="167a27c6-aa98-8394-8e05-ded140968d35" testName="TestDataDrivenLogin_SEL01 - TC3 - Empty Credentials" computerName="DESKTOP-O95S6B8" duration="00:00:00.7471086" startTime="2026-12-16T21:39:43.9200936+03:00" endTime="2026-12-16T21:39:44.6674740+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a53a332-d46c-4cd5-8887-8706c9529db9" />
+    <UnitTestResult executionId="54f2299d-d562-427a-a9f3-7fb7a2786950" testId="1666de41-7b9f-8d59-9c09-4eb2ef67553e" testName="TestCheckoutValidation_SEL09 - TC2 - Checkout with Whitespace Address" computerName="DESKTOP-O95S6B8" duration="00:00:16.4675072" startTime="2026-12-16T21:39:06.9973677+03:00" endTime="2026-12-16T21:39:23.4650649+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="54f2299d-d562-427a-a9f3-7fb7a2786950" />
+    <UnitTestResult executionId="c062073d-9bb9-4d66-aab5-5d533a18f8fa" testId="1bddc317-3d95-8acb-92ea-d057732a2b1b" testName="TestDataDrivenProductSearch_SEL03 - TC3 - Search with No Matching Results" computerName="DESKTOP-O95S6B8" duration="00:00:00.6679036" startTime="2026-12-16T21:39:36.3701378+03:00" endTime="2026-12-16T21:39:37.0381324+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c062073d-9bb9-4d66-aab5-5d533a18f8fa" />
+    <UnitTestResult executionId="66d01fbb-9c28-4d2f-b1bd-e4e8475a1cba" testId="1b114cde-5a66-80ff-bdf3-22f9865a24b6" testName="TestCheckoutValidation_SEL09 - TC1 - Checkout with Missing Address" computerName="DESKTOP-O95S6B8" duration="00:00:22.0616574" startTime="2026-12-16T21:38:44.9346246+03:00" endTime="2026-12-16T21:39:06.9966244+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="66d01fbb-9c28-4d2f-b1bd-e4e8475a1cba" />
+    <UnitTestResult executionId="f89a320d-2c36-4fcb-b07d-915225da240b" testId="17b9fc9b-3547-8d1c-9cbb-46d8c2bf849b" testName="TestDataDrivenCartQuantityValidation_SEL06 - TC2 - Update to Multiple Units" computerName="DESKTOP-O95S6B8" duration="00:00:18.3605388" startTime="2026-12-16T21:36:27.9188858+03:00" endTime="2026-12-16T21:36:46.2797112+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f89a320d-2c36-4fcb-b07d-915225da240b" />
+    <UnitTestResult executionId="b2de69f8-e5c3-455c-b34a-38a0edaf450f" testId="1909cf59-af99-87df-8b49-396dd6eafbe9" testName="TestDataDrivenLogin_SEL01 - TC2 - Invalid Password" computerName="DESKTOP-O95S6B8" duration="00:00:02.6837088" startTime="2026-12-16T21:39:41.2357228+03:00" endTime="2026-12-16T21:39:43.9195749+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2de69f8-e5c3-455c-b34a-38a0edaf450f" />
+    <UnitTestResult executionId="5d0d849d-02d7-4999-9a65-1e2afafa4ea3" testId="19a0ee9a-eaad-8713-805d-9c7c21a5a3b6" testName="TestDataDrivenCartQuantityValidation_SEL06 - TC1 - Update to Valid Quantity" computerName="DESKTOP-O95S6B8" duration="00:00:17.1084118" startTime="2026-12-16T21:36:10.8040948+03:00" endTime="2026-12-16T21:36:27.9180199+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d0d849d-02d7-4999-9a65-1e2afafa4ea3" />
+    <UnitTestResult executionId="5ce33170-b5d5-443a-a504-ac6844319d9d" testId="1bbeb501-3111-8be9-9e93-e320b7d7f581" testName="TestDataDrivenCartQuantityValidation_SEL06 - TC3 - Reject Zero Quantity" computerName="DESKTOP-O95S6B8" duration="00:00:15.2677406" startTime="2026-12-16T21:36:46.2802587+03:00" endTime="2026-12-16T21:37:01.5481141+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ce33170-b5d5-443a-a504-ac6844319d9d" />
+    <UnitTestResult executionId="812e4613-c5aa-46ea-bb03-b018e89052e4" testId="1c9c63f6-99a1-8a79-8235-3e696c459979" testName="TestAdminCreatesDiscoverableProduct_SEL11" computerName="DESKTOP-O95S6B8" duration="00:00:18.9487775" startTime="2026-12-16T21:34:56.9322988+03:00" endTime="2026-12-16T21:35:19.5033419+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="812e4613-c5aa-46ea-bb03-b018e89052e4" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestDataDrivenLogin_SEL01 - TC2 - Invalid Password" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1909cf59-af99-87df-8b49-396dd6eafbe9">
+      <Execution id="b2de69f8-e5c3-455c-b34a-38a0edaf450f" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.LoginTestMethod" name="TestDataDrivenLogin_SEL01" />
+    </UnitTest>
+    <UnitTest name="TestProductReviews_SEL10" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="13a44cfc-596d-8b0c-9b2b-c6ea859bd6b0">
+      <Execution id="4844a8f6-2b5a-4510-a8ea-e597045f9f74" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestProductReviews_SEL10" />
+    </UnitTest>
+    <UnitTest name="TestCustomerRegistrationAndLogin_SEL02" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1d753fe6-4129-89bd-b6fb-a93106198243">
+      <Execution id="e3143dd6-937e-47ed-a02f-93704f8e0642" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.RegisterTestMethod" name="TestCustomerRegistrationAndLogin_SEL02" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenCartQuantityValidation_SEL06 - TC4 - Reject Negative Quantity" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1ea67dad-cc47-83d9-b06f-e49623a73fd2">
+      <Execution id="701c0256-228b-4b1a-a346-2b00e2dc20bb" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CartTestMethod" name="TestDataDrivenCartQuantityValidation_SEL06" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenCartQuantityValidation_SEL06 - TC6 - Verify Subtotal Above Ten Units" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="10810344-1a6b-8715-beb4-a3a2463df5e9">
+      <Execution id="d854b85e-1bc0-4787-9155-af9212f8cae6" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CartTestMethod" name="TestDataDrivenCartQuantityValidation_SEL06" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenLogin_SEL01 - TC1 - Valid Login" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1e732d06-50fd-85c4-be3c-bbea6fe6b795">
+      <Execution id="2752bcda-4846-4ffe-917b-ba4400c34305" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.LoginTestMethod" name="TestDataDrivenLogin_SEL01" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenCartQuantityValidation_SEL06 - TC3 - Reject Zero Quantity" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1bbeb501-3111-8be9-9e93-e320b7d7f581">
+      <Execution id="5ce33170-b5d5-443a-a504-ac6844319d9d" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CartTestMethod" name="TestDataDrivenCartQuantityValidation_SEL06" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenProductSearch_SEL03 - TC2 - Search by Product Description" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="14d87290-5839-8b6e-9c82-b1ea917e982d">
+      <Execution id="d5f82d16-aa11-4f7c-bf45-1f8d0575e6e1" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.HomeTestMethod" name="TestDataDrivenProductSearch_SEL03" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenProductSearch_SEL03 - TC3 - Search with No Matching Results" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1bddc317-3d95-8acb-92ea-d057732a2b1b">
+      <Execution id="c062073d-9bb9-4d66-aab5-5d533a18f8fa" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.HomeTestMethod" name="TestDataDrivenProductSearch_SEL03" />
+    </UnitTest>
+    <UnitTest name="TestProductCategoryVerification_SEL04" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1adb86ae-402f-89a2-ba64-a2d21b456953">
+      <Execution id="118a967c-f0b8-4d4f-a86c-df7b5e6e2101" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.HomeTestMethod" name="TestProductCategoryVerification_SEL04" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenCartQuantityValidation_SEL06 - TC1 - Update to Valid Quantity" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="19a0ee9a-eaad-8713-805d-9c7c21a5a3b6">
+      <Execution id="5d0d849d-02d7-4999-9a65-1e2afafa4ea3" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CartTestMethod" name="TestDataDrivenCartQuantityValidation_SEL06" />
+    </UnitTest>
+    <UnitTest name="TestAdminUpdatesCustomerOrder_SEL12" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1096c291-f76c-8596-8335-038690b73985">
+      <Execution id="48bc9f0c-df46-4b93-b61c-8ca91fe304db" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.AdminTestMethod" name="TestAdminUpdatesCustomerOrder_SEL12" />
+    </UnitTest>
+    <UnitTest name="TestAdminCreatesDiscoverableProduct_SEL11" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1c9c63f6-99a1-8a79-8235-3e696c459979">
+      <Execution id="812e4613-c5aa-46ea-bb03-b018e89052e4" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.AdminTestMethod" name="TestAdminCreatesDiscoverableProduct_SEL11" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenCartQuantityValidation_SEL06 - TC5 - Reject Quantity Above Stock" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1be315b2-6db6-84cf-b88c-0fe32e1bc242">
+      <Execution id="fdd9cb80-fb88-4e30-bcfd-44368f0721c0" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CartTestMethod" name="TestDataDrivenCartQuantityValidation_SEL06" />
+    </UnitTest>
+    <UnitTest name="TestCustomerCannotAccessAdmin_SEL13" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="161889a0-968c-82a2-b57b-7322797ac72d">
+      <Execution id="49a1cf2d-5e45-4958-b31e-b58bfbba4f72" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestCustomerCannotAccessAdmin_SEL13" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenProductSearch_SEL03 - TC1 - Search by Product Name" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1debfd6f-5dc5-87d3-a30c-134f25c6722b">
+      <Execution id="b35177d3-6941-4167-983c-9d870a3567ee" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.HomeTestMethod" name="TestDataDrivenProductSearch_SEL03" />
+    </UnitTest>
+    <UnitTest name="TestCheckoutValidation_SEL09 - TC1 - Checkout with Missing Address" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1b114cde-5a66-80ff-bdf3-22f9865a24b6">
+      <Execution id="66d01fbb-9c28-4d2f-b1bd-e4e8475a1cba" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestCheckoutValidation_SEL09" />
+    </UnitTest>
+    <UnitTest name="TestCheckoutValidation_SEL09 - TC2 - Checkout with Whitespace Address" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1666de41-7b9f-8d59-9c09-4eb2ef67553e">
+      <Execution id="54f2299d-d562-427a-a9f3-7fb7a2786950" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestCheckoutValidation_SEL09" />
+    </UnitTest>
+    <UnitTest name="TestShoppingCartVerification_SEL05" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="1fb97ce2-e794-8e77-98f3-e0436fe9132c">
+      <Execution id="4123a4d3-6abf-44f3-9e54-4860b06a272f" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CartTestMethod" name="TestShoppingCartVerification_SEL05" />
+    </UnitTest>
+    <UnitTest name="TestCheckoutAndMyOrders_SEL08" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="13a20f8a-733c-8ee5-9e2b-cd1d015e5b25">
+      <Execution id="37df367c-569f-4a6c-b209-6b4c32b0704c" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestCheckoutAndMyOrders_SEL08" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenCartQuantityValidation_SEL06 - TC2 - Update to Multiple Units" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="17b9fc9b-3547-8d1c-9cbb-46d8c2bf849b">
+      <Execution id="f89a320d-2c36-4fcb-b07d-915225da240b" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CartTestMethod" name="TestDataDrivenCartQuantityValidation_SEL06" />
+    </UnitTest>
+    <UnitTest name="TestWishlist_SEL07" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="19f35312-a585-800b-900b-e8192d3cab76">
+      <Execution id="a195533e-f967-4a07-be81-c92f8792de77" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestWishlist_SEL07" />
+    </UnitTest>
+    <UnitTest name="TestDataDrivenLogin_SEL01 - TC3 - Empty Credentials" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="167a27c6-aa98-8394-8e05-ded140968d35">
+      <Execution id="0a53a332-d46c-4cd5-8887-8706c9529db9" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.LoginTestMethod" name="TestDataDrivenLogin_SEL01" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1096c291-f76c-8596-8335-038690b73985" executionId="48bc9f0c-df46-4b93-b61c-8ca91fe304db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1fb97ce2-e794-8e77-98f3-e0436fe9132c" executionId="4123a4d3-6abf-44f3-9e54-4860b06a272f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="161889a0-968c-82a2-b57b-7322797ac72d" executionId="49a1cf2d-5e45-4958-b31e-b58bfbba4f72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19f35312-a585-800b-900b-e8192d3cab76" executionId="a195533e-f967-4a07-be81-c92f8792de77" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1adb86ae-402f-89a2-ba64-a2d21b456953" executionId="118a967c-f0b8-4d4f-a86c-df7b5e6e2101" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1be315b2-6db6-84cf-b88c-0fe32e1bc242" executionId="fdd9cb80-fb88-4e30-bcfd-44368f0721c0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e732d06-50fd-85c4-be3c-bbea6fe6b795" executionId="2752bcda-4846-4ffe-917b-ba4400c34305" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1ea67dad-cc47-83d9-b06f-e49623a73fd2" executionId="701c0256-228b-4b1a-a346-2b00e2dc20bb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13a20f8a-733c-8ee5-9e2b-cd1d015e5b25" executionId="37df367c-569f-4a6c-b209-6b4c32b0704c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1debfd6f-5dc5-87d3-a30c-134f25c6722b" executionId="b35177d3-6941-4167-983c-9d870a3567ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="14d87290-5839-8b6e-9c82-b1ea917e982d" executionId="d5f82d16-aa11-4f7c-bf45-1f8d0575e6e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d753fe6-4129-89bd-b6fb-a93106198243" executionId="e3143dd6-937e-47ed-a02f-93704f8e0642" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13a44cfc-596d-8b0c-9b2b-c6ea859bd6b0" executionId="4844a8f6-2b5a-4510-a8ea-e597045f9f74" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="10810344-1a6b-8715-beb4-a3a2463df5e9" executionId="d854b85e-1bc0-4787-9155-af9212f8cae6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="167a27c6-aa98-8394-8e05-ded140968d35" executionId="0a53a332-d46c-4cd5-8887-8706c9529db9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1666de41-7b9f-8d59-9c09-4eb2ef67553e" executionId="54f2299d-d562-427a-a9f3-7fb7a2786950" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1bddc317-3d95-8acb-92ea-d057732a2b1b" executionId="c062073d-9bb9-4d66-aab5-5d533a18f8fa" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b114cde-5a66-80ff-bdf3-22f9865a24b6" executionId="66d01fbb-9c28-4d2f-b1bd-e4e8475a1cba" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="17b9fc9b-3547-8d1c-9cbb-46d8c2bf849b" executionId="f89a320d-2c36-4fcb-b07d-915225da240b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1909cf59-af99-87df-8b49-396dd6eafbe9" executionId="b2de69f8-e5c3-455c-b34a-38a0edaf450f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="19a0ee9a-eaad-8713-805d-9c7c21a5a3b6" executionId="5d0d849d-02d7-4999-9a65-1e2afafa4ea3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1bbeb501-3111-8be9-9e93-e320b7d7f581" executionId="5ce33170-b5d5-443a-a504-ac6844319d9d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1c9c63f6-99a1-8a79-8235-3e696c459979" executionId="812e4613-c5aa-46ea-bb03-b018e89052e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="23" executed="23" passed="21" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

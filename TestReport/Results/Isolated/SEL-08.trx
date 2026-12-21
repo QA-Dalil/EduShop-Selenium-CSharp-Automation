@@ -1,0 +1,26 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="e267ab12-7c82-4b5d-bd53-fd31619af284" name="user@DESKTOP-O95S6B8 2026-12-16 20:27:16" runUser="DESKTOP-O95S6B8\user" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-16T20:27:16.8485194+03:00" queuing="2026-12-16T20:27:16.8485198+03:00" start="2026-12-16T20:26:33.6326113+03:00" finish="2026-12-16T20:27:16.8595959+03:00" />
+  <TestSettings name="default" id="d8e3b75a-7ae7-4e08-95fb-4ce93b59a47a">
+    <Deployment runDeploymentRoot="user_DESKTOP-O95S6B8_2026-12-16_20_27_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c5243c53-8732-44e8-b599-182d92860617" testId="13a20f8a-733c-8ee5-9e2b-cd1d015e5b25" testName="TestCheckoutAndMyOrders_SEL08" computerName="DESKTOP-O95S6B8" duration="00:00:30.6610328" startTime="2026-12-16T20:26:35.9945112+03:00" endTime="2026-12-16T20:27:16.6536156+03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c5243c53-8732-44e8-b599-182d92860617" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestCheckoutAndMyOrders_SEL08" storage="d:\repos\edushoptest\bin\debug\net10.0\edushoptest.dll" id="13a20f8a-733c-8ee5-9e2b-cd1d015e5b25">
+      <Execution id="c5243c53-8732-44e8-b599-182d92860617" />
+      <TestMethod codeBase="D:\repos\EduShopTest\bin\Debug\net10.0\EduShopTest.dll" adapterTypeName="executor://mstestadapter/v4" className="EduShopTest.TestMethods.CustomerJourneyTestMethod" name="TestCheckoutAndMyOrders_SEL08" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="13a20f8a-733c-8ee5-9e2b-cd1d015e5b25" executionId="c5243c53-8732-44e8-b599-182d92860617" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>
