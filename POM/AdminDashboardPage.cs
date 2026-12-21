@@ -27,5 +27,7 @@ namespace EduShopTest.POM
         public void OpenProducts() => CommonMethods.ClickWhenReady(products);
 
         public void OpenOrders() => CommonMethods.ClickWhenReady(orders);
+
+        public bool IsVisible() => ManageDriver.driver.FindElements(heading).Any(e => e.Displayed);
     }
 }
