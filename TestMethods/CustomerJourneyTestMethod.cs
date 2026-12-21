@@ -6,7 +6,7 @@ using EduShopTest.POM;
 
 namespace EduShopTest.TestMethods
 {
-    // Verifies wishlist, checkout validation, customer orders and product reviews
+    // Verifies wishlist, checkout, reviews and customer access control
     [TestClass]
     public class CustomerJourneyTestMethod
     {
@@ -124,6 +124,26 @@ namespace EduShopTest.TestMethods
                 Assert.AreEqual(4, details.GetRating(comment));
                 test.Info("Submitted the invalid review after the valid review and verified the persisted list was unchanged");
             });
+        }
+
+        [TestMethod]
+        public void TestCustomerCannotAccessAdmin_SEL13()
+        {
+            var test = ReportManager.Extent.CreateTest("SEL-13 – Customer Admin Access Denied");
+            try
+            {
+                CustomerAssistantMethods.RegisterCustomer(test: test);
+                CommonMethods.NavigateToURL(GlobalConstants.adminPageUrl);
+                Assert.IsTrue(CommonMethods.WaitForUrl(GlobalConstants.homePageUrl), "The customer must be redirected away from admin");
+                Assert.IsFalse(new AdminDashboardPage().IsVisible());
+                Assert.IsTrue(new NavbarPage(ManageDriver.driver).IsUserLoggedIn());
+                test.Pass("Direct admin access was denied while preserving the customer session");
+            }
+            catch (Exception ex)
+            {
+                ReportManager.FailTest(test, ex);
+                throw;
+            }
         }
     }
 }
