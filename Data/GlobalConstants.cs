@@ -40,6 +40,7 @@ namespace EduShopTest.Data
         public const string BooksCategory = "Books";
         public const decimal NewProductPrice = 39.99m;
         public const int NewProductStock = 20;
+        public const int ProductPageSize = 12;
         public const string NewProductDescription = "Unique product created by Selenium automation";
         public const string ShippingAddress = "12 University Street, Amman, Jordan";
         public const string PaymentMethod = "CashOnDelivery";

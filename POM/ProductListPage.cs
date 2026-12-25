@@ -15,6 +15,9 @@ namespace EduShopTest.POM
             this.driver = driver;
         }
 
+        private readonly By nextPage = By.CssSelector("app-home .pagination li:last-child:not(.disabled) button");
+        private readonly By activePage = By.CssSelector("app-home .pagination li.active button");
+
         private readonly By productGrid = By.CssSelector("app-home .row.row-cols-1.row-cols-md-2.row-cols-lg-4.g-4");
         private readonly By productCards = By.CssSelector("app-home .product-card");
         private readonly By productName = By.CssSelector(".card-title");
@@ -61,6 +64,33 @@ namespace EduShopTest.POM
         {
             WaitForSearchResults();
             return driver.FindElements(productCards);
+        }
+
+        // Read values before navigation invalidates the elements from the previous page
+        public List<TestProduct> GetProductsFromAllPages()
+        {
+            var products = new List<TestProduct>();
+            int page = 1;
+            while (true)
+            {
+                foreach (var card in GetProductCards())
+                    products.Add(new TestProduct
+                    {
+                        ProductId = GetProductId(card),
+                        ProductName = GetProductName(card),
+                        CategoryName = GetProductCategory(card)
+                    });
+                if (driver.FindElements(nextPage).Count == 0)
+                    return products;
+                var previousGrid = GetProductGrid();
+                CommonMethods.ClickOnce(nextPage);
+                WaitForPreviousGridToDisappear(previousGrid);
+                WaitForSearchResults();
+                page++;
+                if (page <= 5)
+                    CommonMethods.CreateFluentWait(driver).Until(d =>
+                        d.FindElement(activePage).Text.Trim() == page.ToString());
+            }
         }
 
         public string GetProductName(IWebElement card)

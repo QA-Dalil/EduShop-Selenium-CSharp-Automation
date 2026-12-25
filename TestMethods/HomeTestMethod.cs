@@ -126,6 +126,8 @@ namespace EduShopTest.TestMethods
                 "SEL-04 – Product Category Verification",
                 "Verify category filtering and compare displayed products with database records.");
 
+            var paginationProducts = new List<TestAdminProduct>();
+            bool failed = false;
             try
             {
                 string categoryName = GlobalConstants.BooksCategory;
@@ -141,9 +143,27 @@ namespace EduShopTest.TestMethods
                 Assert.IsTrue(expectedProducts.Count > 0,
                     "The selected category should contain active products in the database.");
 
-                // This category case currently checks one results page
-                Assert.IsTrue(expectedProducts.Count <= 12,
-                    "The selected category exceeds the supported single-page test size.");
+                // Exercise a real second page even immediately after a seed reset
+                int required = Math.Max(0, GlobalConstants.ProductPageSize + 1 - expectedProducts.Count);
+                if (required > 0)
+                {
+                    CustomerAssistantMethods.LoginAdmin(test);
+                    var adminProducts = new AdminProductsPage();
+                    adminProducts.Open();
+                    for (int i = 0; i < required; i++)
+                    {
+                        if (i > 0)
+                        {
+                            new AdminDashboardPage().Open();
+                            adminProducts.Open();
+                        }
+                        var product = new TestAdminProduct();
+                        paginationProducts.Add(product);
+                        adminProducts.Create(product);
+                    }
+                    expectedProducts = DatabaseHelper.GetProductsByCategory(categoryName);
+                }
+                test.Info($"Prepared {expectedProducts.Count} category products to verify multiple result pages");
 
                 CommonMethods.NavigateToURL(GlobalConstants.homePageUrl);
                 test.Log(Status.Info, "Navigated to the home page.");
@@ -160,7 +180,7 @@ namespace EduShopTest.TestMethods
 
                 test.Log(Status.Info, "Verified the selected category.");
 
-                var displayedProducts = homePage.GetProductCards();
+                var displayedProducts = homePage.GetProductsFromAllPages();
 
                 test.Log(Status.Info,
                     $"Number of displayed product cards: {displayedProducts.Count}");
@@ -181,9 +201,9 @@ namespace EduShopTest.TestMethods
 
                 foreach (var product in displayedProducts)
                 {
-                    int productId = homePage.GetProductId(product);
-                    string productName = homePage.GetProductName(product);
-                    string productCategory = homePage.GetProductCategory(product);
+                    int productId = product.ProductId;
+                    string productName = product.ProductName;
+                    string productCategory = product.CategoryName;
 
                     Assert.IsTrue(
                         string.Equals(
@@ -231,9 +251,43 @@ namespace EduShopTest.TestMethods
             }
             catch (Exception ex)
             {
+                failed = true;
                 ReportManager.FailTest(test, ex);
 
                 throw;
+            }
+            finally
+            {
+                if (paginationProducts.Count > 0)
+                {
+                    var cleanupErrors = new List<Exception>();
+                    try
+                    {
+                        CustomerAssistantMethods.LoginAdmin();
+                        var adminProducts = new AdminProductsPage();
+                        adminProducts.Open();
+                        foreach (var product in paginationProducts.AsEnumerable().Reverse())
+                        {
+                            try
+                            {
+                                adminProducts.DeleteIfPresent(product);
+                            }
+                            catch (Exception ex)
+                            {
+                                ReportManager.FailTest(test, ex);
+                                cleanupErrors.Add(ex);
+                            }
+                        }
+                        test.Info("Cleaned up the products created to exercise category pagination");
+                    }
+                    catch (Exception ex)
+                    {
+                        ReportManager.FailTest(test, ex);
+                        cleanupErrors.Add(ex);
+                    }
+                    if (!failed && cleanupErrors.Count > 0)
+                        throw new AggregateException("Category pagination cleanup failed", cleanupErrors);
+                }
             }
         }
 
