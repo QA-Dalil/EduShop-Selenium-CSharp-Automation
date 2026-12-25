@@ -1,4 +1,6 @@
 using EduShopTest.Helpers;
+using EduShopTest.Data;
+using System.Text.Json;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -14,13 +16,19 @@ namespace EduShopTest.POM
 
         public void Open() => new AdminDashboardPage().OpenOrders();
 
-        public void SetStatus(int id, string status)
+        public string SetStatus(int id, string status)
         {
             var row = CommonMethods.WaitForVisibleElement(Order(id));
+            using var observer = new UiResponseObserver(ManageDriver.driver, GlobalConstants.OrderApi);
             new SelectElement(row.FindElement(select)).SelectByText(status);
+            var response = observer.WaitForResponse($"{GlobalConstants.OrderApi}/{id}/status", "PUT");
+            Assert.AreEqual(200, response.Status, "Updating the order status must succeed");
+            using var json = JsonDocument.Parse(response.Body);
+            string actualStatus = json.RootElement.GetProperty("status").GetString()!;
             CommonMethods.CreateFluentWait(ManageDriver.driver).Until(
-                d => d.FindElement(Order(id)).FindElement(badge).Text.Trim() == status
+                d => d.FindElement(Order(id)).FindElement(badge).Text.Trim() == actualStatus
             );
+            return actualStatus;
         }
     }
 }

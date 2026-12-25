@@ -58,6 +58,44 @@ namespace EduShopTest.AssistantMethods
             return (id, product.Price, product.Name);
         }
 
+        // Adds distinct owned products without relying on seeded stock or another test
+        public static (int Id, decimal Total, string ProductName) PlaceOrder(
+            ExtentTest test, IReadOnlyList<TestAdminProduct> products, CartPage cart)
+        {
+            cart.Clear();
+            decimal expectedTotal = 0;
+            for (int i = 0; i < products.Count; i++)
+            {
+                var product = products[i];
+                CommonMethods.NavigateToURL(GlobalConstants.homePageUrl);
+                HomeAssistantMethods.SearchForProduct(product.Name);
+                var list = new ProductListPage(ManageDriver.driver);
+                decimal price = list.GetUndiscountedPrice(product.Id);
+                Assert.AreEqual(product.Price, price, "The product price must match the admin input");
+                expectedTotal += price;
+                cart.BeginOperation();
+                list.AddCartProductOnce(product.Id, product.Name);
+                Assert.AreEqual(200, cart.WaitForResponse(GlobalConstants.CartItemsApi).Status);
+                new NavbarPage(ManageDriver.driver).WaitForCartCount(i + 1);
+            }
+
+            cart.Open();
+            Assert.AreEqual(products.Count, cart.GetRowCount());
+            Assert.AreEqual(products.Count, cart.GetSummaryCount());
+            Assert.AreEqual(expectedTotal, cart.GetTotal());
+            test.Info($"Verified {products.Count} distinct products and independently calculated total {expectedTotal:F2}");
+            var checkout = new CheckoutPage();
+            checkout.Open();
+            Assert.AreEqual(expectedTotal, checkout.GetTotal());
+            checkout.Fill(new TestCheckout { ShippingAddress = GlobalConstants.ShippingAddress });
+            checkout.Submit();
+            Assert.AreEqual("Order Placed Successfully!", checkout.GetConfirmation());
+            int id = checkout.GetOrderId();
+            Assert.IsTrue(id > 0);
+            test.Info($"Order #{id} confirmed with {products.Count} distinct products; expected total {expectedTotal:F2}");
+            return (id, expectedTotal, products[0].Name);
+        }
+
         public static void VerifyOrder((int Id, decimal Total, string ProductName) order, string status)
         {
             var orders = new OrdersPage();

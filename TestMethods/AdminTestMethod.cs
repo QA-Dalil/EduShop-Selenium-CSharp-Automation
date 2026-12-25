@@ -27,23 +27,43 @@ namespace EduShopTest.TestMethods
             });
         }
 
+        private static AventStack.ExtentReports.ExtentTest? orderStatusScenario;
+
         [TestMethod]
-        public void TestAdminUpdatesCustomerOrder_SEL12()
+        [DataRow(1)]
+        [DataRow(3)]
+        [DataRow(4)]
+        public void TestAdminUpdatesCustomerOrder_SEL12(int productCount)
         {
-            var test = ReportManager.Extent.CreateTest("SEL-12 – Admin Order Status Visible to Customer");
+            orderStatusScenario ??= ReportManager.Extent.CreateTest("SEL-12 – Admin Order Status Visible to Customer");
+            var test = orderStatusScenario.CreateNode($"{productCount} distinct products");
+            var additional = Enumerable.Range(1, productCount - 1).Select(_ => new TestAdminProduct()).ToList();
             ShoppingAssistantMethods.Run(test, (product, customer, cart) =>
             {
-                var order = CheckoutAssistantMethods.PlaceOrder(test, product, cart!);
+                var products = new[] { product }.Concat(additional).ToList();
+                var order = CheckoutAssistantMethods.PlaceOrder(test, products, cart!);
                 CheckoutAssistantMethods.VerifyOrder(order, GlobalConstants.InitialOrderStatus);
                 CustomerAssistantMethods.LoginAdmin(test);
-                var orders = new AdminOrdersPage();
-                orders.Open();
-                orders.SetStatus(order.Id, GlobalConstants.UpdatedOrderStatus);
-                test.Info($"Changed this customer's order #{order.Id} to {GlobalConstants.UpdatedOrderStatus}");
+                var adminOrders = new AdminOrdersPage();
+                adminOrders.Open();
+                string adminStatus = adminOrders.SetStatus(order.Id, GlobalConstants.UpdatedOrderStatus);
+                test.Info($"Order #{order.Id}: requested {GlobalConstants.UpdatedOrderStatus}; admin persisted {adminStatus}");
                 CustomerAssistantMethods.Login(customer, test);
-                CheckoutAssistantMethods.VerifyOrder(order, GlobalConstants.UpdatedOrderStatus);
-                test.Info("Verified the same customer's order total, contents and updated status");
-            }, useCart: true);
+                var customerOrders = new OrdersPage();
+                customerOrders.Open();
+                customerOrders.WaitForOrder(order.Id);
+                string customerStatus = customerOrders.GetStatus(order.Id);
+                string contents = customerOrders.GetContents(order.Id);
+                Assert.AreEqual(order.Total, customerOrders.GetTotal(order.Id));
+                foreach (var owned in products)
+                    StringAssert.Contains(contents, owned.Name);
+                test.Info($"Verified the same customer's {productCount} products and total; actual status {customerStatus}");
+                Assert.AreEqual(
+                    GlobalConstants.UpdatedOrderStatus, customerStatus,
+                    $"BUG-03: Order with {productCount} distinct products must retain requested status {GlobalConstants.UpdatedOrderStatus}; admin saved {adminStatus}, customer sees {customerStatus}"
+                );
+                Assert.AreEqual(GlobalConstants.UpdatedOrderStatus, adminStatus);
+            }, useCart: true, additionalProducts: additional);
         }
     }
 }

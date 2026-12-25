@@ -12,13 +12,14 @@ namespace EduShopTest.AssistantMethods
             ExtentTest test,
             Action<TestAdminProduct, TestUser, CartPage?> execute,
             bool useCart = false,
-            Action? cleanup = null
+            Action? cleanup = null,
+            IReadOnlyCollection<TestAdminProduct>? additionalProducts = null
         )
         {
             var product = new TestAdminProduct();
             TestUser? customer = null;
             CartPage? cart = null;
-            bool attemptedCreation = false;
+            var attemptedProducts = new List<TestAdminProduct>();
             bool failed = false;
             var cleanupErrors = new List<Exception>();
             try
@@ -26,9 +27,18 @@ namespace EduShopTest.AssistantMethods
                 CustomerAssistantMethods.LoginAdmin(test);
                 var products = new AdminProductsPage();
                 products.Open();
-                attemptedCreation = true;
-                products.Create(product);
-                test.Info($"Created independent product ID {product.Id}: {product.Name}; stock {product.Stock}; price {product.Price:F2}");
+                foreach (var owned in new[] { product }.Concat(additionalProducts ?? Array.Empty<TestAdminProduct>()))
+                {
+                    // Reopen the dashboard so each product starts from fresh form defaults
+                    if (attemptedProducts.Count > 0)
+                    {
+                        new AdminDashboardPage().Open();
+                        products.Open();
+                    }
+                    attemptedProducts.Add(owned);
+                    products.Create(owned);
+                    test.Info($"Created independent product ID {owned.Id}: {owned.Name}; stock {owned.Stock}; price {owned.Price:F2}");
+                }
                 customer = CustomerAssistantMethods.RegisterCustomer(test: test);
                 if (useCart)
                 {
@@ -89,15 +99,15 @@ namespace EduShopTest.AssistantMethods
                     }
                 }
 
-                if (attemptedCreation)
+                foreach (var owned in attemptedProducts.AsEnumerable().Reverse())
                 {
                     try
                     {
                         CustomerAssistantMethods.LoginAdmin();
                         var products = new AdminProductsPage();
                         products.Open();
-                        products.DeleteIfPresent(product);
-                        test.Info($"Cleanup verified: no active product remains for the unique test name {product.Name}");
+                        products.DeleteIfPresent(owned);
+                        test.Info($"Cleanup verified: no active product remains for the unique test name {owned.Name}");
                     }
                     catch (Exception ex)
                     {
